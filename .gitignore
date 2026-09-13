@@ -1,0 +1,20 @@
+# Local notes and planning files: only the README is tracked
+/*.md
+!/README.md
+/docs/
+
+# Editor and tool state (any dot-folder)
+.*/
+!.github/
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Anything private that should never be published
+notes/
+private/
+*.env
+.env*
+*.log
