@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="dealer.css">
+<style>
+  body { width: 390px; height: 844px; }
+  .topbar__in { height: 56px; padding: 0 16px; }
+  .brand { gap: 10px; }
+  .brand__mark { width: 32px; height: 32px; border-radius: 9px; }
+  .brand__mark svg { width: 20px; height: 20px; }
+  .brand__name { font-size: 16px; }
+  .menu a { font-size: 14.5px; padding: 0 2px; }
+
+  .applied { display: flex; align-items: center; gap: 8px; padding: 7px 16px; background: #fff; border-bottom: 1px solid var(--line); }
+  .applied__tags { display: flex; gap: 6px; min-width: 0; }
+  .applied .tag { height: 32px; padding: 0 11px; font-size: 13px; }
+  .applied__edit { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--edge); background: #fff; font-size: 13px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .applied__edit .i { width: 15px; height: 15px; color: var(--accent); }
+
+  .bar { display: flex; align-items: center; justify-content: space-between; padding: 9px 16px 7px; }
+  .bar h1 { font-size: 18px; font-weight: 750; letter-spacing: -0.015em; }
+  .bar h1 span { font-weight: 500; color: var(--muted); font-size: 15px; letter-spacing: 0; }
+  .order { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px 0 10px; border-radius: 10px; border: 1px solid var(--edge); background: #fff; font-size: 13px; font-weight: 600; color: var(--ink); }
+  .order .i { width: 15px; height: 15px; color: var(--muted); }
+  .order .i.chev { width: 14px; height: 14px; }
+
+  .list { display: flex; flex-direction: column; gap: 12px; padding: 0 16px; }
+  .tile--row { display: grid; grid-template-columns: 142px 1fr; column-gap: 12px; padding: 12px; border-radius: 14px; }
+  .tile--row .pic { border-radius: 10px; }
+  .tile--row .pic > svg { left: 3%; width: 94%; bottom: 9%; }
+  .tile--row .tile__body { padding: 1px 0 0; min-width: 0; }
+  .tile--row .tile__name { font-size: 15px; }
+  .tile--row .tile__trim { font-size: 13px; }
+  .tile--row .tile__cost { margin-top: 5px; font-size: 20px; }
+  .tile--row .tile__meta { grid-column: 1 / -1; margin-top: 10px; padding-top: 9px; font-size: 12.5px; }
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+<linearGradient id="g-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".30"/>
+      <stop offset=".38" stop-color="#fff" stop-opacity=".05"/>
+      <stop offset=".62" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".32"/>
+    </linearGradient>
+    <linearGradient id="g-glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#465365"/>
+      <stop offset="1" stop-color="#161c24"/>
+    </linearGradient>
+    <radialGradient id="g-shine" cx=".38" cy=".3" r=".75">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="f-soft" x="-10%" y="-300%" width="120%" height="700%"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="f-tight" x="-30%" y="-300%" width="160%" height="700%"><feGaussianBlur stdDeviation="1.6"/></filter>
+
+    <g id="wheel">
+      <circle r="26" fill="#1b1e23"/>
+      <circle r="23.2" fill="none" stroke="#2c3139" stroke-width="1.4"/>
+      <circle r="17" style="fill:var(--rim,#cdd3da)"/>
+      <circle r="14.2" fill="#2d333b"/>
+      <path d="M0 0V-14M0 0L13.3-4.3M0 0L8.2 11.3M0 0L-8.2 11.3M0 0L-13.3-4.3" style="stroke:var(--rim,#cdd3da)" stroke-width="4.4" stroke-linecap="round"/>
+      <circle r="4.8" style="fill:var(--rim,#cdd3da)"/>
+      <circle r="17" fill="url(#g-shine)"/>
+      <circle r="1.8" fill="#6f7782"/>
+    </g>
+
+    <!-- five-door hatchback -->
+    <symbol id="car-hatch" viewBox="0 0 400 160">
+      <ellipse cx="198" cy="148" rx="172" ry="6" fill="#000" opacity=".30" filter="url(#f-soft)"/>
+      <ellipse cx="99" cy="147.5" rx="24" ry="2.6" fill="#000" opacity=".45" filter="url(#f-tight)"/>
+      <ellipse cx="311" cy="147.5" rx="24" ry="2.6" fill="#000" opacity=".45" filter="url(#f-tight)"/>
+      <path d="M339.6 134A31 31 0 1 0 282.4 134ZM127.6 134A31 31 0 1 0 70.4 134Z" fill="#0d1014"/>
+      <path id="hatch-body" d="M38 132C31 130 28 124 28 116L28 106C28 98 31 92 38 89C60 82 100 76 140 72C158 60 176 45 194 36C202 32 210 30 220 30L300 29.5C312 29.5 320 31 327 35C340 44 350 56 356 68C361 80 364 92 365 104C366 116 366 124 363 130C361 133 357 134 353 134L339.6 134A31 31 0 1 0 282.4 134L127.6 134A31 31 0 1 0 70.4 134L46 134C42 134 40 133 38 132Z" style="fill:var(--paint)"/>
+      <use href="#hatch-body" fill="url(#g-shade)"/>
+      <path d="M152 72C165 61 180 48 196 39.5C201 37.5 207 36.5 215 36.5L237.5 36.5L235.5 70.3ZM245 36.5L291 36.5L289 68.5L243.5 70.1ZM296 36.5L299 36.5C305 36.5 309 37.5 312.5 40.5L324 62C325.5 65.5 324 67.6 321 67.7L294 68.3Z" fill="url(#g-glass)"/>
+      <path d="M160 66C174 54 188 44 202 40L212 40L178 66Z" fill="#fff" opacity=".10"/>
+      <path d="M323 35C335 43 345 54 352 66L348.5 67.2C342 56 332 46 320.5 38.5Z" fill="url(#g-glass)"/>
+      <path d="M146 73C142 92 138 112 134 132M241 70.2L239.5 133M293 68.4L290.5 92C289.5 98 287 101.5 283 103" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="1.2"/>
+      <path d="M86 86C170 81 262 78 342 76.5" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.3"/>
+      <path d="M86 88C170 83 262 80 342 78.5" fill="none" stroke="#000" stroke-opacity=".10" stroke-width="1.3"/>
+      <path d="M128 131.2L283 131.2" stroke="#000" stroke-opacity=".22" stroke-width="2.4"/>
+      <rect x="193" y="81" width="15" height="3.6" rx="1.8" fill="#000" opacity=".32"/>
+      <rect x="272" y="79" width="15" height="3.6" rx="1.8" fill="#000" opacity=".32"/>
+      <rect x="306" y="80" width="11" height="9" rx="2.5" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="1"/>
+      <path d="M151 70C149 64 152 60 158 60L167 61C171 62 171.5 67 167.5 69Z" style="fill:var(--paint)"/>
+      <path d="M151 70C149 64 152 60 158 60L167 61C171 62 171.5 67 167.5 69Z" fill="#000" opacity=".18"/>
+      <path d="M33 92C50 86 66 83 80 82C84 82 84 86 81 88C66 92 50 96 37 98C33 98 32 95 33 92Z" fill="#eef2f6" stroke="#000" stroke-opacity=".25" stroke-width="1"/>
+      <path d="M40 94C54 90 66 87 76 86" fill="none" stroke="#9fb3c8" stroke-width="1.4"/>
+      <path d="M30 112L50 112C52 112 52 118 50 119L31 119Z" fill="#14181d" opacity=".75"/>
+      <path d="M345 58C351 63 355 69 357.5 76L359.5 84C354.5 84 349.5 82 345 79Z" fill="#c8412f" stroke="#000" stroke-opacity=".25" stroke-width="1"/>
+      <use href="#wheel" transform="translate(99 122)"/>
+      <use href="#wheel" transform="translate(311 122)"/>
+    </symbol>
+
+    <!-- small three-door hatchback -->
+    <symbol id="car-small" viewBox="0 0 400 160">
+      <ellipse cx="200" cy="148" rx="158" ry="6" fill="#000" opacity=".30" filter="url(#f-soft)"/>
+      <ellipse cx="96" cy="147.5" rx="23" ry="2.6" fill="#000" opacity=".45" filter="url(#f-tight)"/>
+      <ellipse cx="300" cy="147.5" rx="23" ry="2.6" fill="#000" opacity=".45" filter="url(#f-tight)"/>
+      <path d="M327.9 134A30 30 0 1 0 272.1 134ZM123.9 134A30 30 0 1 0 68.1 134Z" fill="#0d1014"/>
+      <path id="small-body" d="M52 133C46 131 44 126 44 119L44 108C44 100 47 95 54 92C72 86 100 81 132 77C146 63 160 48 176 39C182 35.5 188 34.5 196 34.5L316 34C326 34 333 36 338 40C344 50 348 62 350 74C353 88 355 104 355 116C355 126 353 132 347 134L327.9 134A30 30 0 1 0 272.1 134L123.9 134A30 30 0 1 0 68.1 134L58 134C55 134 53 134 52 133Z" style="fill:var(--paint)"/>
+      <use href="#small-body" fill="url(#g-shade)"/>
+      <path d="M143 75.5C155 63 168 50 181 43C186 40.5 191 40 197 40L262 40L261 73.4ZM269 40L313 40C320 40 325 42 328 46L335 64C336 68 334.5 70.8 331 71L268 73.1Z" fill="url(#g-glass)"/>
+      <path d="M150 70C162 58 174 48 186 44L196 44L166 70Z" fill="#fff" opacity=".10"/>
+      <path d="M337.5 42C342 51 345 60 347.5 70L344 70.8C341.5 61 338.5 52 334.5 44Z" fill="url(#g-glass)"/>
+      <path d="M137 77C133 95 129 114 125 132M265.5 73.2L267 100C267.5 106 270 109 275 110" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="1.2"/>
+      <path d="M82 88C160 83 250 80 342 78" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.3"/>
+      <path d="M82 90C160 85 250 82 342 80" fill="none" stroke="#000" stroke-opacity=".10" stroke-width="1.3"/>
+      <path d="M124 131.2L272 131.2" stroke="#000" stroke-opacity=".22" stroke-width="2.4"/>
+      <rect x="236" y="84" width="15" height="3.6" rx="1.8" fill="#000" opacity=".32"/>
+      <path d="M142 74C140 68 143 64 149 64L158 65C162 66 162.5 71 158.5 73Z" style="fill:var(--paint)"/>
+      <path d="M142 74C140 68 143 64 149 64L158 65C162 66 162.5 71 158.5 73Z" fill="#000" opacity=".18"/>
+      <path d="M49 95C54 89 64 86 74 86C79 86 80 90 77 93C71 97 61 99 53 99C49 99 48 97 49 95Z" fill="#eef2f6" stroke="#000" stroke-opacity=".25" stroke-width="1"/>
+      <path d="M46 114L60 114C62 114 62 119 60 120L47 120Z" fill="#14181d" opacity=".75"/>
+      <path d="M344 71L350.5 70.5L353 88L347 88Z" fill="#c8412f" stroke="#000" stroke-opacity=".25" stroke-width="1"/>
+      <use href="#wheel" transform="translate(96 123) scale(.96)"/>
+      <use href="#wheel" transform="translate(300 123) scale(.96)"/>
+    </symbol>
+
+      </defs>
+</svg>
+
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="brand"><span class="brand__mark"><svg viewBox="0 0 24 24"><path d="M3.5 15.5v-2.8l2.3-3.3c.5-.7 1.2-1 2-1h6.6c.8 0 1.5.4 2 1l2.4 2.8 1.7.6c.6.2 1 .8 1 1.4v1.3"/><path d="M9.5 15.5h5"/><circle cx="7.2" cy="15.8" r="1.9"/><circle cx="16.8" cy="15.8" r="1.9"/></svg></span><span class="brand__name">[Dealer name]</span></a>
+    <nav class="menu"><a class="is-on">Used cars</a></nav>
+  </div>
+</header>
+
+<div class="applied">
+  <div class="applied__tags"><span class="tag">Petrol</span><span class="tag">Manual</span><span class="tag">Up to £15,000</span></div>
+  <a class="applied__edit"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Change</a>
+</div>
+
+<div class="bar">
+  <h1>8 cars <span>found</span></h1>
+  <span class="order"><svg class="i" viewBox="0 0 24 24"><path d="M8 4v16M8 4 4.5 7.5M8 4l3.5 3.5M16 20V4M16 20l-3.5-3.5M16 20l3.5-3.5"/></svg>Lowest price<svg class="i chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+</div>
+
+<div class="list">
+  <a class="tile tile--row">
+    <div class="pic pic--sky"><svg viewBox="0 0 400 160" style="--paint:#d9a72b"><use href="#car-hatch"/></svg></div>
+    <div class="tile__body"><h2 class="tile__name">Renault Clio</h2><span class="tile__trim">1.0 TCe Iconic 5dr</span><span class="tile__cost num">£9,295</span></div>
+    <span class="tile__meta"><span>2020</span><span>33,000 miles</span><span>Petrol</span><span>Manual</span></span>
+  </a>
+  <a class="tile tile--row">
+    <div class="pic pic--sky"><svg viewBox="0 0 400 160" style="--paint:#2f5d4a"><use href="#car-small"/></svg></div>
+    <div class="tile__body"><h2 class="tile__name">MINI Cooper</h2><span class="tile__trim">1.5 3dr</span><span class="tile__cost num">£9,750</span></div>
+    <span class="tile__meta"><span>2017</span><span>48,000 miles</span><span>Petrol</span><span>Manual</span></span>
+  </a>
+  <a class="tile tile--row">
+    <div class="pic pic--dune"><svg class="flip" viewBox="0 0 400 160" style="--paint:#eef0f2;--rim:#8d959f"><use href="#car-hatch"/></svg></div>
+    <div class="tile__body"><h2 class="tile__name">Peugeot 208</h2><span class="tile__trim">1.2 PureTech Active 5dr</span><span class="tile__cost num">£11,250</span></div>
+    <span class="tile__meta"><span>2020</span><span>26,000 miles</span><span>Petrol</span><span>Manual</span></span>
+  </a>
+  <a class="tile tile--row">
+    <div class="pic pic--sand"><svg class="flip" viewBox="0 0 400 160" style="--paint:#2a8a8f"><use href="#car-hatch"/></svg></div>
+    <div class="tile__body"><h2 class="tile__name">Hyundai i20</h2><span class="tile__trim">1.0 T-GDi SE Connect 5dr</span><span class="tile__cost num">£11,495</span></div>
+    <span class="tile__meta"><span>2020</span><span>24,000 miles</span><span>Petrol</span><span>Manual</span></span>
+  </a>
+  <a class="tile tile--row">
+    <div class="pic pic--cool"><svg viewBox="0 0 400 160" style="--paint:#2d4d85"><use href="#car-hatch"/></svg></div>
+    <div class="tile__body"><h2 class="tile__name">Volkswagen Golf</h2><span class="tile__trim">1.5 TSI EVO Match 5dr</span><span class="tile__cost num">£13,250</span></div>
+    <span class="tile__meta"><span>2019</span><span>36,000 miles</span><span>Petrol</span><span>Manual</span></span>
+  </a>
+</div>
+</body></html>

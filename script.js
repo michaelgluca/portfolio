@@ -68,7 +68,8 @@
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         navAnchors.forEach(a => { a.classList.remove('is-active'); a.removeAttribute('aria-current'); });
-        const a = byId[entry.target.id];
+        // A section with data-nav lights up that section's link instead of its own.
+        const a = byId[entry.target.dataset.nav || entry.target.id];
         if (a) { a.classList.add('is-active'); a.setAttribute('aria-current', 'true'); }
       });
     }, { rootMargin: '-45% 0px -50% 0px' });

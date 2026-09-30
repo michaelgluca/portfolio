@@ -344,7 +344,7 @@ strong { font-weight: 700; }
 .case-card--featured .case-card__stat strong { font-size: 3.5rem; }
 .case-card--featured .case-card__stat span { font-size: .88rem; }
 
-.case-card__body { display: flex; flex-direction: column; gap: .65rem; padding: 1.4rem 1.5rem 1.5rem; }
+.case-card__body { display: flex; flex-direction: column; flex-grow: 1; gap: .65rem; padding: 1.4rem 1.5rem 1.5rem; }
 .case-card--featured .case-card__body { gap: .9rem; padding: 2rem 2.25rem; }
 .case-card__tags { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .02em; color: var(--accent-text); }
 .case-card h3 { font-size: 1.5rem; font-weight: 700; line-height: 1.15; }
@@ -472,7 +472,7 @@ strong { font-weight: 700; }
 
 .shot-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin: .75rem 0 1.5rem; }
 /* In a pair the image sits in flow with its caption beneath, not behind it */
-.shot-pair .shot { display: flex; flex-direction: column; gap: .6rem; padding: 0; background: none; border: 0; border-radius: 0; overflow: visible; }
+.shot-pair .shot { display: flex; flex-direction: column; justify-content: flex-start; gap: .6rem; padding: 0; background: none; border: 0; border-radius: 0; overflow: visible; }
 .shot-pair .shot > img { position: static; width: 100%; height: 280px; border: 1px solid var(--rule); border-radius: var(--radius-md); }
 .shot-pair figcaption { font-size: .82rem; color: var(--text-muted); }
 

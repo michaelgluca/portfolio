@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="dealer.css">
+<style>
+  body { width: 1440px; height: 900px; }
+  .wrap { width: 1040px; }
+  .crumbs { display: flex; align-items: center; gap: 8px; padding: 18px 0 16px; font-size: 13.5px; color: var(--muted); }
+  .crumbs a { color: var(--accent); font-weight: 600; }
+  .crumbs .i { width: 14px; height: 14px; color: var(--faint); }
+  .car { display: grid; grid-template-columns: 616px minmax(0, 1fr); gap: 32px; align-items: start; }
+  .car > * { min-width: 0; }
+
+  .viewer .pic { border-radius: 16px; border: 1px solid var(--line); }
+  .viewer .pic > svg { left: 5%; width: 90%; bottom: 10%; }
+  .count-chip { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border-radius: 999px; background: rgba(16, 24, 40, .62); color: #fff; font-size: 13px; font-weight: 600; }
+  .count-chip .i { width: 16px; height: 16px; }
+  .thumbs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 10px; }
+  .thumbs .pic { border-radius: 10px; border: 1px solid var(--line); }
+  .thumbs .pic > svg { left: 3%; width: 94%; bottom: 8%; }
+  .thumbs .pic > svg.fill { left: 0; bottom: 0; width: 100%; }
+  .thumbs .is-on { outline: 2.5px solid var(--accent); outline-offset: -2.5px; }
+  .thumbs .more::after { content: "+7"; position: absolute; inset: 0; display: grid; place-items: center; background: rgba(16, 24, 40, .55); color: #fff; font-size: 17px; font-weight: 700; }
+
+  .sect { margin-top: 22px; }
+  .sect h2, .about h2 { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; margin-top: 10px; }
+  .facts dl { display: grid; grid-template-columns: 116px 1fr; }
+  .facts dt, .facts dd { padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+  .facts dt { color: var(--muted); }
+  .facts dd { font-weight: 600; }
+
+  .intro h1 { font-size: 31px; font-weight: 750; letter-spacing: -0.025em; line-height: 1.15; }
+  .intro .trim { margin-top: 4px; font-size: 18px; font-weight: 500; color: var(--muted); }
+  .intro .blurb { margin-top: 10px; font-size: 14.5px; color: var(--ink-2); }
+  .pills { display: flex; gap: 6px; margin-top: 14px; white-space: nowrap; }
+  .pills span { display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 9px; border-radius: 8px; background: #fff; border: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .pills .i { width: 14px; height: 14px; color: var(--muted); }
+
+  .about { margin-top: 17px; }
+  .about p { margin-top: 8px; font-size: 14.5px; color: var(--ink-2); line-height: 1.5; text-wrap: pretty; }
+  .kit { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; white-space: nowrap; }
+  .kit li { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .kit li .i { width: 14px; height: 14px; color: var(--accent); stroke-width: 2.2; }
+  .box { background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 1px 2px rgba(16, 24, 40, .05); }
+  .buy { margin-top: 16px; padding: 18px 20px 18px; }
+  .buy__label { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .buy__cost { font-size: 42px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-top: 2px; }
+  .buy__small { margin-top: 4px; font-size: 13.5px; color: var(--muted); }
+  .buy .carry { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line-2); align-items: flex-start; line-height: 1.4; }
+  .buy .carry .i { margin-top: 1px; }
+
+  .check { margin-top: 10px; padding: 14px 20px 12px; }
+  .check__head { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; }
+  .check__head .go { margin: 0 0 0 auto; }
+  .check__head span.ic { width: 30px; height: 30px; border-radius: 8px; background: var(--accent-tint); color: var(--accent); display: grid; place-items: center; }
+  .check__head .i { width: 17px; height: 17px; }
+  .check dl { display: grid; grid-template-columns: 136px 1fr; margin-top: 10px; }
+  .check dt, .check dd { padding: 6px 0; font-size: 14px; border-top: 1px solid var(--line-2); }
+  .check dt { color: var(--muted); }
+  .check dd { font-weight: 600; }
+  .check .go { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--accent); }
+  .check .go .i { width: 15px; height: 15px; }
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+<linearGradient id="g-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".30"/>
+      <stop offset=".38" stop-color="#fff" stop-opacity=".05"/>
+      <stop offset=".62" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".32"/>
+    </linearGradient>
+    <linearGradient id="g-glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#465365"/>
+      <stop offset="1" stop-color="#161c24"/>
+    </linearGradient>
+    <radialGradient id="g-shine" cx=".38" cy=".3" r=".75">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="f-soft" x="-10%" y="-300%" width="120%" height="700%"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="f-tight" x="-30%" y="-300%" width="160%" height="700%"><feGaussianBlur stdDeviation="1.6"/></filter>
+
+    <g id="wheel">
+      <circle r="26" fill="#1b1e23"/>
+      <circle r="23.2" fill="none" stroke="#2c3139" stroke-width="1.4"/>
+      <circle r="17" style="fill:var(--rim,#cdd3da)"/>
+      <circle r="14.2" fill="#2d333b"/>
+      <path d="M0 0V-14M0 0L13.3-4.3M0 0L8.2 11.3M0 0L-8.2 11.3M0 0L-13.3-4.3" style="stroke:var(--rim,#cdd3da)" stroke-width="4.4" stroke-linecap="round"/>
+      <circle r="4.8" style="fill:var(--rim,#cdd3da)"/>
+      <circle r="17" fill="url(#g-shine)"/>
+      <circle r="1.8" fill="#6f7782"/>
+    </g>
+
+    <!-- five-door hatchback -->
+    <symbol id="car-hatch" viewBox="0 0 400 160">
+      <ellipse cx="198" cy="148" rx="172" ry="6" fill="#000" opacity=".30" filter="url(#f-soft)"/>
+      <ellipse cx="99" cy="147.5" rx="24" ry="2.6" fill="#000" opacity=".45" filter="url(#f-tight)"/>
+      <ellipse cx="311" cy="147.5" rx="24" ry="2.6" fill="#000" opacity=".45" filter="url(#f-tight)"/>
+      <path d="M339.6 134A31 31 0 1 0 282.4 134ZM127.6 134A31 31 0 1 0 70.4 134Z" fill="#0d1014"/>
+      <path id="hatch-body" d="M38 132C31 130 28 124 28 116L28 106C28 98 31 92 38 89C60 82 100 76 140 72C158 60 176 45 194 36C202 32 210 30 220 30L300 29.5C312 29.5 320 31 327 35C340 44 350 56 356 68C361 80 364 92 365 104C366 116 366 124 363 130C361 133 357 134 353 134L339.6 134A31 31 0 1 0 282.4 134L127.6 134A31 31 0 1 0 70.4 134L46 134C42 134 40 133 38 132Z" style="fill:var(--paint)"/>
+      <use href="#hatch-body" fill="url(#g-shade)"/>
+      <path d="M152 72C165 61 180 48 196 39.5C201 37.5 207 36.5 215 36.5L237.5 36.5L235.5 70.3ZM245 36.5L291 36.5L289 68.5L243.5 70.1ZM296 36.5L299 36.5C305 36.5 309 37.5 312.5 40.5L324 62C325.5 65.5 324 67.6 321 67.7L294 68.3Z" fill="url(#g-glass)"/>
+      <path d="M160 66C174 54 188 44 202 40L212 40L178 66Z" fill="#fff" opacity=".10"/>
+      <path d="M323 35C335 43 345 54 352 66L348.5 67.2C342 56 332 46 320.5 38.5Z" fill="url(#g-glass)"/>
+      <path d="M146 73C142 92 138 112 134 132M241 70.2L239.5 133M293 68.4L290.5 92C289.5 98 287 101.5 283 103" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="1.2"/>
+      <path d="M86 86C170 81 262 78 342 76.5" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.3"/>
+      <path d="M86 88C170 83 262 80 342 78.5" fill="none" stroke="#000" stroke-opacity=".10" stroke-width="1.3"/>
+      <path d="M128 131.2L283 131.2" stroke="#000" stroke-opacity=".22" stroke-width="2.4"/>
+      <rect x="193" y="81" width="15" height="3.6" rx="1.8" fill="#000" opacity=".32"/>
+      <rect x="272" y="79" width="15" height="3.6" rx="1.8" fill="#000" opacity=".32"/>
+      <rect x="306" y="80" width="11" height="9" rx="2.5" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="1"/>
+      <path d="M151 70C149 64 152 60 158 60L167 61C171 62 171.5 67 167.5 69Z" style="fill:var(--paint)"/>
+      <path d="M151 70C149 64 152 60 158 60L167 61C171 62 171.5 67 167.5 69Z" fill="#000" opacity=".18"/>
+      <path d="M33 92C50 86 66 83 80 82C84 82 84 86 81 88C66 92 50 96 37 98C33 98 32 95 33 92Z" fill="#eef2f6" stroke="#000" stroke-opacity=".25" stroke-width="1"/>
+      <path d="M40 94C54 90 66 87 76 86" fill="none" stroke="#9fb3c8" stroke-width="1.4"/>
+      <path d="M30 112L50 112C52 112 52 118 50 119L31 119Z" fill="#14181d" opacity=".75"/>
+      <path d="M345 58C351 63 355 69 357.5 76L359.5 84C354.5 84 349.5 82 345 79Z" fill="#c8412f" stroke="#000" stroke-opacity=".25" stroke-width="1"/>
+      <use href="#wheel" transform="translate(99 122)"/>
+      <use href="#wheel" transform="translate(311 122)"/>
+    </symbol>
+
+    
+    <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfdcea"/>
+      <stop offset="1" stop-color="#eef3f8"/>
+    </linearGradient>
+    <linearGradient id="g-dash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a4049"/>
+      <stop offset=".25" stop-color="#2a2f36"/>
+      <stop offset="1" stop-color="#1c2025"/>
+    </linearGradient>
+
+    <!-- front view -->
+    <symbol id="view-front" viewBox="0 0 300 200">
+      <ellipse cx="150" cy="172" rx="116" ry="6" fill="#000" opacity=".32" filter="url(#f-soft)"/>
+      <rect x="56" y="128" width="36" height="44" rx="9" fill="#1b1e23"/>
+      <rect x="208" y="128" width="36" height="44" rx="9" fill="#1b1e23"/>
+      <path id="front-body" d="M62 160C52 160 47 154 47 146L45 114C45 105 50 99 58 97L88 92L106 56C109 50 114 47 121 47L179 47C186 47 191 50 194 56L212 92L242 97C250 99 255 105 255 114L253 146C253 154 248 160 238 160Z" style="fill:var(--paint)"/>
+      <use href="#front-body" fill="url(#g-shade)"/>
+      <path d="M97 90L111 57.5C113 53.5 116 52 121 52L179 52C184 52 187 53.5 189 57.5L203 90Z" fill="url(#g-glass)"/>
+      <path d="M112 86L128 56L142 56L126 86Z" fill="#fff" opacity=".10"/>
+      <path d="M90 93.5L210 93.5" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/>
+      <path d="M52 106L98 110C100 110.5 100 117 98 118L58 117C54 116.5 51 112 52 106ZM248 106L202 110C200 110.5 200 117 202 118L242 117C246 116.5 249 112 248 106Z" fill="#eef2f6" stroke="#000" stroke-opacity=".25" stroke-width="1"/>
+      <path d="M58 110L94 113M242 110L206 113" stroke="#9fb3c8" stroke-width="1.6"/>
+      <path d="M108 112L192 112C196 112 198 115 197 119L193 131C192 133.5 190 135 187 135L113 135C110 135 108 133.5 107 131L103 119C102 115 104 112 108 112Z" fill="#1a1e24"/>
+      <path d="M106 120H194M108 127.5H192" stroke="#3a414b" stroke-width="1.5"/>
+      <path d="M92 142L208 142C210 142 211 144 210 146L206 152L94 152L90 146C89 144 90 142 92 142Z" fill="#1a1e24" opacity=".85"/>
+      <circle cx="68" cy="146" r="4.5" fill="#dfe4ea" stroke="#000" stroke-opacity=".3"/>
+      <circle cx="232" cy="146" r="4.5" fill="#dfe4ea" stroke="#000" stroke-opacity=".3"/>
+      <path d="M62 92L47 85L32 83.5C27.5 83 26 91.5 30.5 93.5L50 97.5L62 97.5ZM238 92L253 85L268 83.5C272.5 83 274 91.5 269.5 93.5L250 97.5L238 97.5Z" style="fill:var(--paint)"/>
+      <path d="M62 92L47 85L32 83.5C27.5 83 26 91.5 30.5 93.5L50 97.5L62 97.5ZM238 92L253 85L268 83.5C272.5 83 274 91.5 269.5 93.5L250 97.5L238 97.5Z" fill="#000" opacity=".2"/>
+    </symbol>
+
+    <!-- rear view -->
+    <symbol id="view-rear" viewBox="0 0 300 200">
+      <ellipse cx="150" cy="172" rx="116" ry="6" fill="#000" opacity=".32" filter="url(#f-soft)"/>
+      <rect x="56" y="128" width="36" height="44" rx="9" fill="#1b1e23"/>
+      <rect x="208" y="128" width="36" height="44" rx="9" fill="#1b1e23"/>
+      <path id="rear-body" d="M62 160C52 160 47 154 47 146L45 112C45 104 50 98 58 96L90 92L106 56C109 50 114 47 121 47L179 47C186 47 191 50 194 56L210 92L242 96C250 98 255 104 255 112L253 146C253 154 248 160 238 160Z" style="fill:var(--paint)"/>
+      <use href="#rear-body" fill="url(#g-shade)"/>
+      <path d="M100 88L112 58.5C114 54.5 117 53 122 53L178 53C183 53 186 54.5 188 58.5L200 88Z" fill="url(#g-glass)"/>
+      <path d="M118 84L130 57L140 57L128 84Z" fill="#fff" opacity=".10"/>
+      <path d="M150 86L173 73" stroke="#161a1f" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M102 94L102 128C102 131 104 133 107 133L193 133C196 133 198 131 198 128L198 94" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="1.2"/>
+      <path d="M50 100L102 102C104 102 104 110 102 112L55 112C51 112 49 106 50 100ZM250 100L198 102C196 102 196 110 198 112L245 112C249 112 251 106 250 100Z" fill="#c8412f" stroke="#000" stroke-opacity=".25" stroke-width="1"/>
+      <path d="M56 105.5L98 106.5M244 105.5L202 106.5" stroke="#e88272" stroke-width="1.4"/>
+      <path d="M49 139L251 139" stroke="#000" stroke-opacity=".14" stroke-width="1.2"/>
+      <path d="M88 146L212 146L206 156L94 156Z" fill="#1a1e24" opacity=".85"/>
+      <rect x="58" y="142" width="14" height="4" rx="2" fill="#9c3526"/>
+      <rect x="228" y="142" width="14" height="4" rx="2" fill="#9c3526"/>
+    </symbol>
+
+    <!-- cabin -->
+    <symbol id="view-cabin" viewBox="0 0 300 200">
+      <rect width="300" height="200" fill="url(#g-sky)"/>
+      <path d="M0 92C50 84 110 90 170 84C220 79 262 86 300 82L300 124L0 124Z" fill="#b7c6b3"/>
+      <path d="M0 104C70 98 150 102 220 97C250 95 280 98 300 96L300 124L0 124Z" fill="#a3b39f"/>
+      <path d="M0 0H300V22C220 31 80 31 0 22Z" fill="#2b2f36"/>
+      <path d="M0 22L44 27L6 124L0 124ZM300 22L256 27L294 124L300 124Z" fill="#23272d"/>
+      <rect x="134" y="29" width="32" height="11" rx="3.5" fill="#1d2127"/>
+      <path d="M0 116C70 101 230 101 300 116L300 200L0 200Z" fill="url(#g-dash)"/>
+      <path d="M0 116C70 101 230 101 300 116" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1.5"/>
+      <rect x="58" y="112" width="76" height="30" rx="8" fill="#0f1318"/>
+      <circle cx="80" cy="127" r="10" fill="none" stroke="#6e8fb3" stroke-width="2"/>
+      <circle cx="112" cy="127" r="10" fill="none" stroke="#6e8fb3" stroke-width="2"/>
+      <path d="M80 127L86 121M112 127L106 122" stroke="#e7ecf2" stroke-width="1.6" stroke-linecap="round"/>
+      <rect x="168" y="112" width="72" height="44" rx="5" fill="#0e1622"/>
+      <rect x="173" y="117" width="62" height="34" rx="3" fill="#183350"/>
+      <path d="M178 144L194 130L210 136L228 122" fill="none" stroke="#72b4e4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="210" cy="136" r="2.6" fill="#fff"/>
+      <rect x="140" y="120" width="22" height="9" rx="4" fill="#15191e"/>
+      <rect x="248" y="120" width="30" height="9" rx="4" fill="#15191e"/>
+      <circle cx="95" cy="164" r="44" fill="none" stroke="#14171b" stroke-width="11"/>
+      <path d="M57 170L82 165M133 170L108 165M95 176L95 200" stroke="#14171b" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="95" cy="166" r="15" fill="#1d2127"/>
+      <circle cx="95" cy="166" r="5" fill="#2e343c"/>
+      <rect x="203" y="168" width="13" height="26" rx="5" fill="#14171b"/>
+      <circle cx="209.5" cy="167" r="8.5" fill="#2a2f36"/>
+    </symbol>
+
+    <!-- wheel close-up -->
+    <symbol id="view-wheel" viewBox="0 0 300 200">
+      <rect width="300" height="200" style="fill:var(--paint)"/>
+      <rect width="300" height="200" fill="url(#g-shade)"/>
+      <path d="M0 34C100 30 200 28 300 26" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+      <circle cx="150" cy="138" r="96" fill="#0d1014"/>
+      <circle cx="150" cy="138" r="96" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="2"/>
+      <circle cx="150" cy="138" r="82" fill="#1b1e23"/>
+      <circle cx="150" cy="138" r="75" fill="none" stroke="#2c3139" stroke-width="2.5"/>
+      <circle cx="150" cy="138" r="57" fill="#2a2f36"/>
+      <circle cx="150" cy="138" r="44" fill="#8e969f"/>
+      <circle cx="150" cy="138" r="30" fill="#7a828c"/>
+      <rect x="99" y="96" width="24" height="42" rx="9" transform="rotate(-38 111 117)" fill="#3a3f47"/>
+      <circle cx="150" cy="138" r="56" fill="none" style="stroke:var(--rim,#cdd3da)" stroke-width="8"/>
+      <path d="M150 138V85M150 138L200.4 121.6M150 138L181.2 180.9M150 138L118.8 180.9M150 138L99.6 121.6" style="stroke:var(--rim,#cdd3da)" stroke-width="13" stroke-linecap="round"/>
+      <circle cx="150" cy="138" r="16" style="fill:var(--rim,#cdd3da)"/>
+      <circle cx="150" cy="138" r="60" fill="url(#g-shine)"/>
+      <circle cx="150" cy="138" r="5" fill="#6f7782"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="brand"><span class="brand__mark"><svg viewBox="0 0 24 24"><path d="M3.5 15.5v-2.8l2.3-3.3c.5-.7 1.2-1 2-1h6.6c.8 0 1.5.4 2 1l2.4 2.8 1.7.6c.6.2 1 .8 1 1.4v1.3"/><path d="M9.5 15.5h5"/><circle cx="7.2" cy="15.8" r="1.9"/><circle cx="16.8" cy="15.8" r="1.9"/></svg></span><span class="brand__name">[Dealer name]</span></a>
+    <nav class="menu"><a class="is-on">Used cars</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs"><a>Used cars</a><svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg><a>Volkswagen</a><svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg><span>Golf</span></nav>
+
+  <div class="car">
+    <div>
+      <div class="viewer">
+        <div class="pic pic--cool"><svg viewBox="0 0 400 160" style="--paint:#2d4d85"><use href="#car-hatch"/></svg><span class="count-chip"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>12 photos</span></div>
+        <div class="thumbs">
+          <div class="pic pic--cool is-on"><svg viewBox="0 0 400 160" style="--paint:#2d4d85"><use href="#car-hatch"/></svg></div>
+          <div class="pic pic--cool"><svg class="fill" viewBox="0 0 300 200" style="--paint:#2d4d85"><use href="#view-front"/></svg></div>
+          <div class="pic pic--cool"><svg class="fill" viewBox="0 0 300 200" style="--paint:#2d4d85"><use href="#view-rear"/></svg></div>
+          <div class="pic"><svg class="fill flip" viewBox="0 0 300 200"><use href="#view-cabin"/></svg></div>
+          <div class="pic"><svg class="fill" viewBox="0 0 300 200" style="--paint:#2d4d85"><use href="#view-wheel"/></svg></div>
+          <div class="pic pic--cool more"><svg class="flip" viewBox="0 0 400 160" style="--paint:#2d4d85"><use href="#car-hatch"/></svg></div>
+        </div>
+      </div>
+
+      <section class="sect">
+        <h2>Vehicle details</h2>
+        <div class="facts">
+          <dl><dt>Year</dt><dd>2019</dd><dt>Mileage</dt><dd>36,000 miles</dd><dt>Fuel</dt><dd>Petrol</dd><dt>Gearbox</dt><dd>Manual, 6-speed</dd><dt>Body style</dt><dd>Hatchback</dd><dt>Engine size</dt><dd>1,498 cc</dd></dl>
+          <dl><dt>Power</dt><dd>148 bhp</dd><dt>Colour</dt><dd>Atlantic Blue</dd><dt>Doors</dt><dd>5</dd><dt>Seats</dt><dd>5</dd><dt>CO₂</dt><dd>116 g/km</dd></dl>
+        </div>
+      </section>
+    </div>
+
+    <aside>
+      <div class="intro">
+        <h1>Volkswagen Golf</h1>
+        <p class="trim">1.5 TSI EVO Match 5dr</p>
+      </div>
+      <div class="pills">
+        <span><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>2019</span>
+        <span><svg class="i" viewBox="0 0 24 24"><path d="M4.5 16a8 8 0 1 1 15 0"/><path d="m12 13 3.5-3.5"/></svg>36,000 miles</span>
+        <span><svg class="i" viewBox="0 0 24 24"><path d="M5 20V6a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v14M4 20h11M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg>Petrol</span>
+        <span><svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="6" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="18" cy="6" r="1.6"/><circle cx="6" cy="18" r="1.6"/><circle cx="12" cy="18" r="1.6"/><path d="M6 7.6v8.8M12 7.6v8.8M18 7.6V12H6"/></svg>Manual</span>
+      </div>
+
+      <div class="box buy">
+        <p class="buy__label">Total price</p>
+        <p class="buy__cost num">£13,250</p>
+        <p class="buy__small">Includes any compulsory fees.</p>
+        <p class="carry"><svg class="i" viewBox="0 0 24 24"><path d="M2.5 6.5h11v9.5h-11z"/><path d="M13.5 9.5h4.2l3.3 3.4v3.1h-7.5"/><circle cx="6.5" cy="17" r="1.9"/><circle cx="17" cy="17" r="1.9"/></svg><span>Delivery is optional, and its cost depends on your postcode.</span></p>
+      </div>
+
+      <div class="box check">
+        <div class="check__head"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M8.5 10h7M8.5 13.5h7M8.5 17h4"/></svg></span>MOT<a class="go">MOT history on GOV.UK<svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
+        <dl><dt>Expires</dt><dd>14 Mar 2027</dd></dl>
+      </div>
+
+      <section class="about">
+        <h2>About this car</h2>
+        <p>Full service history, two keys and new front tyres. One previous owner, and serviced just before sale.</p>
+        <ul class="kit"><li><svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Sat nav</li><li><svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Parking sensors</li><li><svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Cruise control</li><li><svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Heated seats</li><li><svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Bluetooth</li></ul>
+      </section>
+    </aside>
+  </div>
+</main>
+</body></html>

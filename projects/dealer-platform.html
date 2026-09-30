@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0e1116" />
+  <title>Used-Car Dealer Platform | Michael G. Luca</title>
+  <meta name="description" content="Case study: a ground-up rebuild of a small independent used-car dealer’s website in Next.js, TypeScript and PostgreSQL, with stock fed straight from the dealer’s listings marketplace onto fast, search-friendly pages. In build." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="canonical" href="https://michaelluca.co.uk/projects/dealer-platform.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://michaelluca.co.uk/projects/dealer-platform.html" />
+  <meta property="og:title" content="Used-Car Dealer Platform | Case study" />
+  <meta property="og:description" content="A ground-up rebuild of a small dealer’s website, in build: stock straight from the listings marketplace onto fast, search-friendly pages." />
+  <meta property="og:image" content="https://michaelluca.co.uk/assets/photo.jpg" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../styles.css?v=20260929" />
+  <script src="../theme-init.js?v=20260929"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a href="../index.html" class="nav__brand">Michael G. Luca</a>
+      <nav class="nav__links" id="nav-links" aria-label="Primary">
+        <a href="../index.html#work" class="is-active" aria-current="page">Case studies</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#stack">Stack</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact" class="nav__menu-cta">Get in touch</a>
+      </nav>
+      <div class="nav__actions">
+        <a href="#top" class="icon-btn nav__top" id="scroll-top" aria-label="Scroll to top" title="Scroll to top"><span aria-hidden="true">↑</span></a>
+        <button class="icon-btn" id="theme-toggle" aria-label="Switch to light theme" title="Switch to light theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="../index.html#contact" class="btn btn--primary nav__cta">Get in touch</a>
+        <button class="icon-btn nav__burger" id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero">
+      <div class="container case-hero__inner">
+        <a class="back-link" href="../index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>All case studies</a>
+        <span class="case-hero__tags">In build · Web platform · Stock integration · Private sector · Test-first</span>
+        <h1>Used-Car Dealer Platform</h1>
+        <p class="case-hero__sub">A ground-up rebuild of a small independent dealer’s website</p>
+        <p class="case-hero__lead">
+          A new website for a small UK used-car dealer, replacing a rented template site that the business
+          does not own or control. It takes its stock straight from the listings marketplace the dealer
+          already uses and serves it on pages built to be found in search, quick on a phone and accessible.
+          The work is split into slices, and each must pass one quality gate before it merges. So far the
+          code for the foundations and the stock slice is written and tested, with the stock sync running
+          against realistic test data; hosting and monitoring are being set up, and nothing is live yet.
+        </p>
+
+        <dl class="meta-grid">
+          <div><dt>Role</dt><dd>Solo developer: requirements, architecture, build and testing</dd></div>
+          <div><dt>Client</dt><dd>Independent used-car dealer, UK</dd></div>
+          <div><dt>Status</dt><dd>In build, not yet live</dd></div>
+          <div class="meta--wide"><dt>Stack</dt><dd>Next.js, React, TypeScript, PostgreSQL, Drizzle ORM, Zod, Vitest, Playwright, axe, Lighthouse CI</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Illustration of the site (assets/shots), drawn with made-up data. -->
+    <div class="container">
+      <figure class="shot case-hero__shot">
+        <img src="../assets/shots/dealer-listing.png" alt="Illustration of the stock listing page: search filters beside a grid of cars, each with a photo, year, mileage, fuel type, gearbox and total price" width="1600" height="1000" decoding="async" />
+      </figure>
+    </div>
+
+    <section class="case-body">
+      <div class="container case-body__grid">
+        <nav class="case-toc" aria-label="On this page">
+          <p class="meta-label case-toc__label">On this page</p>
+          <a href="#problem">The problem</a>
+          <a href="#approach">The approach</a>
+          <a href="#built">What’s built</a>
+          <a href="#decisions">Key technical decisions</a>
+          <a href="#quality">Quality &amp; security</a>
+          <a href="#next">What’s next</a>
+          <a href="#skills">Skills demonstrated</a>
+        </nav>
+
+        <article class="prose">
+          <h2 id="problem">The problem</h2>
+          <p class="lead">
+            A small independent used-car dealer runs its website on a rented template platform. The business
+            owns none of it: not the code, not the hosting, not the way its stock reaches the page.
+          </p>
+          <p>
+            Stock is loaded in the browser, so search engines see little of it. The site also has no room for
+            what the business needs next: enquiries tied to a specific car, bookable viewings and test drives,
+            proper company and legal pages and, in time, deposits and online payments. The owner is not
+            technical. The brief was a site the business owns, still fed automatically from the stock already
+            managed on the marketplace, that turns visitors on phones into enquiries and appointments, on a
+            small monthly budget and within UK consumer, pricing and data-protection rules.
+          </p>
+
+          <h2 id="approach">The approach</h2>
+          <p>
+            Planning came first. Before any code, I settled the scope and signed off the requirements, the
+            architecture, a security plan with a threat model, a map of the UK rules the site must meet (down to
+            a retention schedule and a subject-access procedure) and a roadmap with a risk register, with each
+            key choice recorded as an architecture decision record. Three hosting options were costed before
+            one was chosen.
+          </p>
+          <p>
+            The build runs in twelve slices, each small enough to review on its own and ordered by risk and
+            value: a site the business owns that search engines can read, stock kept current automatically and
+            enquiries tied to a car all come before deposits and buying online, which wait until a solicitor
+            has reviewed the terms. Each slice will go to the owner on a private, unindexed test site with a
+            plain-English note on what changed and what to try, and nothing is released until an explicit yes
+            is on record.
+          </p>
+
+          <h2 id="built">What’s built</h2>
+          <ul>
+            <li><strong>Automatic stock updates</strong>: the marketplace sends a signed message for every stock change; the site checks the signature, never lets an older change overwrite a newer one, and refreshes the affected pages within seconds, while regular reconciliation repairs anything missed. Until the live feed is connected, this runs against realistic test data.</li>
+            <li><strong>Server-rendered pages for search</strong>: listing, make, model and car pages are rendered on the server, each with its own title, description, canonical link and structured data in the first response, plus a sitemap generated from current stock.</li>
+            <li><strong>Search without JavaScript</strong>: make, model, price, mileage, fuel, gearbox, body type, age and sort order in a plain form with a result count, so search works even when scripts do not load.</li>
+            <li><strong>All-in prices</strong>: the price shown includes any mandatory fee, and delivery is shown beside it as an optional extra.</li>
+            <li><strong>Sold cars handled cleanly</strong>: a sold car leaves the listing as soon as the change arrives, and its own page stops offering it for sale and drops out of search results, rather than lingering as if still for sale.</li>
+            <li><strong>A redirect map for the switch-over</strong>: the old site’s addresses are mapped to their new equivalents and covered by tests, ready to turn on when the domain moves, so existing links keep working.</li>
+            <li><strong>Security and privacy foundations</strong>: security headers on every response, configuration that refuses to start with an unsafe setting, least-privilege database roles with an append-only audit log, error reports stripped of personal data, and a build that fails if a secret could reach the browser.</li>
+            <li><strong>Business rules as settings</strong>: rules the owner may change are kept in validated settings with a history and an audit trail, not in code, and anything not yet confirmed is labelled as an assumption.</li>
+          </ul>
+
+          <div class="shot-pair">
+            <figure class="shot">
+              <img src="../assets/shots/dealer-car.png" alt="Illustration of a car page: photos, the total price with optional delivery, and the specification" width="1440" height="900" loading="lazy" decoding="async" />
+              <figcaption>The total price, with delivery as an optional extra.</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="../assets/shots/dealer-search-phone.png" alt="Illustration of search results on a phone: active filters, a result count and matching cars" width="780" height="1688" loading="lazy" decoding="async" />
+              <figcaption>Search on a phone, in a plain form that works without JavaScript.</figcaption>
+            </figure>
+          </div>
+
+          <h2 id="decisions">Key technical decisions</h2>
+          <div class="decision">
+            <h3>Render on the server, refresh on change</h3>
+            <p>Stock pages are generated ahead of time and invalidated the moment a stock change lands, so the next visit gets a fresh page, with a timed rebuild as a safety net; search renders per request. Pages arrive complete for search engines, load fast on a phone and keep hosting costs low. Next.js’s newer Cache Components mode was ruled out because it cannot be combined with the per-request security policy planned for the pages that handle personal data.</p>
+          </div>
+          <div class="decision">
+            <h3>Push for speed, pull for safety</h3>
+            <p>Signed notifications keep pages current, but they can be missed, arrive out of order or leave fields out, so regular light and full reconciliations compare the marketplace’s stock with the database and repair any drift.</p>
+          </div>
+          <div class="decision">
+            <h3>One gate in front of the main branch</h3>
+            <p>Every merge must pass a single command: linting, type checks, unit tests, integration tests against a fresh Postgres database, a production build with a secret scan, end-to-end tests on desktop and mobile with automated accessibility checks, performance limits and a secret scan of the history. The code is kept in a local repository for now, so git hooks stand in for hosted branch protection: they refuse to move the main branch to anything that has not passed, whichever git command tries, and every merge triggers a verified backup.</p>
+          </div>
+          <div class="decision">
+            <h3>Managed hosting without lock-in</h3>
+            <p>For a one-person team running a site that will take payments, managed UK hosting and a managed Postgres database with point-in-time restore beat running a server. Background jobs run from a table in the same database rather than a vendor queue, so moving host would be a redeploy, not a rewrite.</p>
+          </div>
+          <div class="decision">
+            <h3>No customer accounts</h3>
+            <p>Customers will never need to sign in. Bookings and orders will use signed, single-purpose links sent by email: less personal data held, fewer passwords to protect and a simpler, more accessible experience. Only the owner’s admin area will have a login.</p>
+          </div>
+          <div class="decision">
+            <h3>Every rule traced to its source</h3>
+            <p>Regulations, prices and third-party behaviour in the documentation are cited with their source and the date they were read, anything unconfirmed is marked as such, and all legal wording stays in draft until a solicitor has reviewed it.</p>
+          </div>
+
+          <h2 id="quality">Quality &amp; security</h2>
+          <div class="impact-grid">
+            <div class="impact"><strong>2 of 12</strong><span>slices coded and tested: the foundations every other slice needs, and the stock integration</span></div>
+            <div class="impact"><strong>61</strong><span>legal and licensing requirements mapped to a control, from pricing to data protection</span></div>
+            <div class="impact"><strong>2.5 s</strong><span>largest contentful paint limit, checked on every merge</span></div>
+          </div>
+          <ul>
+            <li><strong>Test-first</strong>: each behaviour starts as a failing test, and the suites cover pure logic, the database on real Postgres, and the main journeys end to end in a browser, on desktop and mobile.</li>
+            <li><strong>Accessibility</strong>: automated checks against WCAG 2.2 AA rules run on every page type at desktop and mobile sizes, with manual keyboard and screen-reader passes to follow on the test site.</li>
+            <li><strong>Fast pages</strong>: Lighthouse performance scores of 99–100 on the stock pages in mobile lab tests, measured with placeholder photos until real stock arrives.</li>
+            <li><strong>A stated security baseline</strong>: the OWASP Top 10 as the review checklist and ASVS Level 2 as the target, a threat model across ten areas, signed and replay-protected webhooks, prices always computed on the server, and no personal data in logs.</li>
+            <li><strong>Review before merge</strong>: each slice’s branch has had a whole-branch code review and a separate security review before merging, and I rule on every finding: fixed, test-first where it touches code, or recorded with a written reason.</li>
+            <li><strong>Documented interfaces only</strong>: a written evidence policy rules out scraping and undocumented interfaces, and stock work runs on test data until real credentials exist.</li>
+          </ul>
+
+          <h2 id="next">What’s next</h2>
+          <ul>
+            <li><strong>Owner review</strong>: finish the test site and monitoring, test the stock sync against the marketplace’s sandbox, and put the first slices to the owner for approval.</li>
+            <li><strong>Company pages, enquiries and bookings</strong>: legal and company pages, enquiry forms with bot protection and rate limits, and bookable viewings and test drives with reminders.</li>
+            <li><strong>Switch-over</strong>: go live on the business’s own domain, with the live listings feed connected and the old site’s links redirected.</li>
+            <li><strong>Deposits and buying online</strong>: holding deposits and payments through a hosted checkout, so card details never touch the site, once a solicitor has reviewed the terms and the site has had an independent penetration test.</li>
+            <li><strong>An admin area</strong>: passkey sign-in for the owner to manage bookings, orders and settings.</li>
+            <li><strong>Measures of success</strong>: the first month after the switch-over sets the baseline for enquiries tied to a car, bookings kept, time from a stock change to an updated page, car pages indexed by search engines and Core Web Vitals on mobile.</li>
+          </ul>
+
+          <h2 id="skills">Skills demonstrated</h2>
+          <ul class="chips">
+            <li>Next.js &amp; React Server Components</li>
+            <li>TypeScript</li>
+            <li>PostgreSQL data design</li>
+            <li>API integration &amp; signed webhooks</li>
+            <li>Test-driven development</li>
+            <li>Web accessibility</li>
+            <li>Web performance</li>
+            <li>Application security</li>
+            <li>Technical SEO</li>
+            <li>UK consumer &amp; data-protection rules</li>
+            <li>Working with a non-technical client</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="case-next">
+      <div class="container">
+        <h2>More case studies</h2>
+        <div class="next-grid">
+          <a class="next-card" href="field-enforcement.html"><small>Field enforcement</small><b>Field Enforcement App</b></a>
+          <a class="next-card" href="kpi.html"><small>Performance management</small><b>KPI &amp; Performance Management App</b></a>
+          <a class="next-card" href="capital.html"><small>Capital programme</small><b>Capital Programme Management App</b></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© <span id="year"></span> Michael G. Luca · <a href="../privacy.html">Privacy &amp; cookies</a></span>
+      <span class="footer__domain">michaelluca.co.uk</span>
+    </div>
+  </footer>
+
+  <script src="../script.js?v=20260929"></script>
+</body>
+</html>
