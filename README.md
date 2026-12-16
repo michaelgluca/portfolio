@@ -37,4 +37,4 @@ node og.js                          # link preview images in assets/og
 
 ## When changing shared parts
 
-The header, footer and `<head>` are repeated in every page, so a change to one needs making in all nine. After changing `styles.css` or either script, update the `?v=` date on their links in every page so browsers fetch the new file.
+The header, footer and `<head>` are repeated in every page, so a change to one needs making in all ten. After changing `styles.css` or either script, update the `?v=` date on their links in every page so browsers fetch the new file.

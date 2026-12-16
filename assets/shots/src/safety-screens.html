@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="stylesheet" href="ios.css">
+<style>
+  body { width: 1600px; height: 1000px; background: radial-gradient(1100px 760px at 50% 38%, #f8f9fa 0%, #eef0f3 52%, #e3e6eb 100%); }
+
+  /* A plain modern phone drawn in CSS: dark frame, thin metal edge, camera cut-out, side keys */
+  .phone { position: absolute; width: 398px; padding: 12px; border-radius: 64px; background: #0c0c0d;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07), 0 0 0 2px #45464b, 0 0 0 3px #1b1b1d,
+      0 60px 90px -44px rgba(24, 32, 48, .5), 0 26px 44px -26px rgba(24, 32, 48, .32); }
+  .phone img { display: block; width: 374px; height: auto; border-radius: 52px; }
+  .island { position: absolute; top: 22px; left: 50%; width: 118px; height: 35px; margin-left: -59px; border-radius: 18px; background: #000; }
+  .key { position: absolute; width: 4px; border-radius: 2px; background: linear-gradient(90deg, #1d1e21, #45464b); }
+  .key--action { left: -6px; top: 150px; height: 30px; }
+  .key--up { left: -6px; top: 204px; height: 58px; }
+  .key--down { left: -6px; top: 274px; height: 58px; }
+  .key--side { right: -6px; top: 232px; height: 92px; background: linear-gradient(90deg, #45464b, #1d1e21); }
+
+  .phone--left { left: 147px; top: 98px; }
+  .phone--mid { left: 601px; top: 58px; z-index: 1; }
+  .phone--right { left: 1055px; top: 98px; }
+</style></head>
+<body>
+  <div class="phone phone--left"><img src="png/safety-help-phone.png" alt=""><span class="island"></span><span class="key key--action"></span><span class="key key--up"></span><span class="key key--down"></span><span class="key key--side"></span></div>
+  <div class="phone phone--mid"><img src="png/safety-alert-phone.png" alt=""><span class="island"></span><span class="key key--action"></span><span class="key key--up"></span><span class="key key--down"></span><span class="key key--side"></span></div>
+  <div class="phone phone--right"><img src="png/safety-nearby-phone.png" alt=""><span class="island"></span><span class="key key--action"></span><span class="key key--up"></span><span class="key key--down"></span><span class="key key--side"></span></div>
+</body></html>

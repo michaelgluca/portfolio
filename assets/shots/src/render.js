@@ -26,6 +26,10 @@ const screens = [
   { file: 'dealer-listing.html',      out: 'dealer-listing.png',      w: 1600, h: 1000, dpr: 1 },
   { file: 'dealer-car.html',          out: 'dealer-car.png',          w: 1440, h: 900,  dpr: 1 },
   { file: 'dealer-search-phone.html', out: 'dealer-search-phone.png', w: 390,  h: 844,  dpr: 2 },
+  { file: 'safety-alert-phone.html',  out: 'safety-alert-phone.png',  w: 390,  h: 844,  dpr: 2 },
+  { file: 'safety-help-phone.html',   out: 'safety-help-phone.png',   w: 390,  h: 844,  dpr: 2 },
+  { file: 'safety-nearby-phone.html', out: 'safety-nearby-phone.png', w: 390,  h: 844,  dpr: 2 },
+  { file: 'safety-screens.html',      out: 'safety-screens.png',      w: 1600, h: 1000, dpr: 1 },  // after the three phones it shows
 ];
 
 // Optional arguments name the screens to render (source or output file name); none means all.

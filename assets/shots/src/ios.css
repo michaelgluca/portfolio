@@ -1,0 +1,86 @@
+/* Shared look for the mock phone screens: native iPhone style, light, system font. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+:root {
+  --ink: #000000;
+  --ink-2: rgba(60, 60, 67, .62);
+  --ink-3: rgba(60, 60, 67, .32);
+  --hairline: rgba(60, 60, 67, .2);
+  --ground: #f2f2f7;
+  --card: #ffffff;
+  --fill: rgba(118, 118, 128, .12);
+  --blue: #007aff;
+  --blue-ink: #0060d1;
+  --blue-wash: #dcebff;
+  --red: #d70015;
+  --red-ink: #c20013;
+  --red-wash: #ffdfd9;
+  --green: #248a3d;
+  --green-wash: #e4f5e8;
+  --amber: #ffb020;
+  --amber-wash: #ffeebb;
+  --amber-line: #efd184;
+  --amber-ink: #4a3300;
+  --amber-ink-2: #5f4a0c;
+}
+body {
+  position: relative; overflow: hidden;
+  font-family: -apple-system, system-ui, "Helvetica Neue", sans-serif;
+  font-size: 17px; line-height: 22px; letter-spacing: -.4px;
+  color: var(--ink); background: var(--ground);
+  -webkit-font-smoothing: antialiased; text-wrap: pretty;
+}
+h1, h2, h3, p { margin: 0; font: inherit; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+.ico { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.ico--fill { fill: currentColor; stroke: none; }
+
+/* Status bar: time on the left, signal, wifi and battery on the right; the centre stays clear for the camera cut-out */
+.status { height: 54px; padding: 6px 30px 0 48px; display: flex; align-items: center; justify-content: space-between; }
+.status__time { font-size: 17px; font-weight: 600; letter-spacing: -.3px; width: 40px; text-align: center; }
+.status__icons { display: flex; align-items: center; gap: 6px; }
+.status__icons svg { display: block; fill: currentColor; }
+
+/* Large title */
+.title { padding: 4px 16px 0; height: 50px; font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: .3px; }
+
+/* Grouped content */
+.card { margin: 0 16px; background: var(--card); border-radius: 14px; }
+.head { display: flex; align-items: baseline; justify-content: space-between; padding: 0 32px 7px; font-size: 13px; line-height: 18px; letter-spacing: -.1px; color: var(--ink-2); }
+.head a { font-size: 15px; letter-spacing: -.2px; color: var(--blue); }
+.foot { padding: 7px 32px 0; font-size: 13px; line-height: 18px; letter-spacing: -.1px; color: var(--ink-2); }
+
+.row { position: relative; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 9px 16px; }
+.row + .row::before { content: ""; position: absolute; top: 0; right: 0; left: var(--inset, 16px); border-top: .5px solid var(--hairline); }
+.row__text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.row__title { font-size: 17px; line-height: 22px; }
+.row__sub { font-size: 13px; line-height: 18px; letter-spacing: -.1px; color: var(--ink-2); }
+.chev { width: 14px; height: 14px; stroke: var(--ink-3); stroke-width: 2.6; }
+
+.badge { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; flex-shrink: 0; }
+.badge .ico { width: 18px; height: 18px; stroke-width: 2; }
+
+.pill { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px; border-radius: 12px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0; white-space: nowrap; }
+.pill--grey { background: var(--fill); color: rgba(60, 60, 67, .85); }
+.pill--green { background: var(--green-wash); color: var(--green); }
+.pill--green::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.pill--amber { background: var(--amber-wash); color: var(--amber-ink-2); box-shadow: inset 0 0 0 1px var(--amber-line); }
+
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; height: 50px; border-radius: 25px; font-size: 17px; font-weight: 600; letter-spacing: -.4px; white-space: nowrap; }
+.btn .ico { width: 20px; height: 20px; }
+.btn--blue { background: var(--blue); color: #fff; }
+.btn--grey { background: var(--fill); color: var(--blue); }
+
+/* Floating tab bar and home indicator */
+.tabbar {
+  position: absolute; left: 16px; right: 16px; bottom: 24px; height: 62px; padding: 4px;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  border-radius: 31px; background: rgba(252, 252, 253, .86);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8);
+  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .1), 0 12px 32px -10px rgba(0, 0, 0, .22);
+}
+.tabbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 27px; font-size: 10px; line-height: 12px; font-weight: 600; letter-spacing: .1px; color: #1c1c1e; }
+.tabbar a.on { background: rgba(0, 122, 255, .11); color: var(--blue); }
+.tabbar .ico { width: 25px; height: 25px; stroke-width: 1.8; }
+.home { position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: #000; }

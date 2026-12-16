@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0e1116" />
+  <title>iOS Safety App | Michael G. Luca</title>
+  <meta name="description" content="Case study: a free iOS safety app for the UK, built in Swift and SwiftUI. It prepares an alert to people you trust, points to the right help and collects no data. In build." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="canonical" href="https://michaelluca.co.uk/projects/ios-safety-app.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://michaelluca.co.uk/projects/ios-safety-app.html" />
+  <meta property="og:title" content="iOS Safety App | Case study" />
+  <meta property="og:description" content="A free iOS app that helps someone in danger send a prepared alert to people they trust and find the right help, with no data collected. In build." />
+  <meta property="og:image" content="https://michaelluca.co.uk/assets/og/ios-safety-app.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="iOS Safety App case study: three illustrated phone screens showing support, an alert and a nearby police station" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../favicon-48.png" type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <link rel="stylesheet" href="../styles.css?v=20261216" />
+  <script src="../theme-init.js?v=20261216"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a href="../index.html" class="nav__brand">Michael G. Luca</a>
+      <nav class="nav__links" id="nav-links" aria-label="Primary">
+        <a href="../index.html#work" class="is-active" aria-current="page">Case studies</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#stack">Stack</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact" class="nav__menu-cta">Get in touch</a>
+      </nav>
+      <div class="nav__actions">
+        <a href="#top" class="icon-btn nav__top" id="scroll-top" aria-label="Scroll to top" title="Scroll to top"><span aria-hidden="true">↑</span></a>
+        <button class="icon-btn" id="theme-toggle" aria-label="Switch to light theme" title="Switch to light theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="../index.html#contact" class="btn btn--primary nav__cta">Get in touch</a>
+        <button class="icon-btn nav__burger" id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero">
+      <div class="container case-hero__inner">
+        <a class="back-link" href="../index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>All case studies</a>
+        <span class="case-hero__tags">In build · iOS app · Privacy by design · Accessibility · Personal project</span>
+        <h1>iOS Safety App</h1>
+        <p class="case-hero__sub">A prepared alert and the right help for someone in danger, with no data collected</p>
+        <p class="case-hero__lead">
+          A free iOS app for someone who may be in danger, often from a current or former partner. In one
+          tap it prepares an alert for the people they trust, with the time and where they are, and it points
+          the person to the right help for their part of the UK. It needs no sign-up, keeps no analytics and
+          has no server of its own, because the person using it may not be the only one holding the phone.
+          The main features are built and tested on simulators, a visual redesign is in progress, and nothing
+          has been released yet.
+        </p>
+
+        <dl class="meta-grid">
+          <div><dt>Role</dt><dd>Product owner, designer and developer</dd></div>
+          <div><dt>Client</dt><dd>Personal project</dd></div>
+          <div><dt>Status</dt><dd>In build, not yet released</dd></div>
+          <div class="meta--wide"><dt>Stack</dt><dd>Swift 6, SwiftUI, MessageUI, Contacts, Core Location, MapKit, Keychain, StoreKit, Swift Package Manager, Swift Testing, XCTest</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Illustration of the app (assets/shots), drawn with made-up data. -->
+    <div class="container">
+      <figure class="figure case-hero__shot">
+        <a class="figure__frame" href="../assets/shots/safety-screens.webp">
+          <span class="visually-hidden">View full size: </span>
+          <img src="../assets/shots/safety-screens.webp" srcset="../assets/shots/safety-screens-800.webp 800w, ../assets/shots/safety-screens.webp 1600w" sizes="(max-width: 1192px) calc(100vw - 2.5rem), 1152px" alt="Illustration of three screens of the app: support with the routes to 999, the alert screen in practice mode, and the nearest police station on a map" width="1600" height="1000" fetchpriority="high" decoding="async" />
+        </a>
+        <figcaption>Illustration with made-up data, showing a design still in progress. Select the image to see it full size.</figcaption>
+      </figure>
+    </div>
+
+    <section class="case-body">
+      <div class="container case-body__grid">
+        <nav class="case-toc" aria-label="On this page">
+          <p class="meta-label case-toc__label">On this page</p>
+          <a href="#problem">The problem</a>
+          <a href="#principles">Principles</a>
+          <a href="#built">What’s built</a>
+          <a href="#decisions">Key technical decisions</a>
+          <a href="#quality">Quality &amp; security</a>
+          <a href="#next">What’s next</a>
+          <a href="#skills">Skills demonstrated</a>
+        </nav>
+
+        <article class="prose">
+          <h2 id="problem">The problem</h2>
+          <p class="lead">
+            Someone in danger needs to tell the people they trust where they are, and to reach the right
+            help, quickly. The hard part is who else may hold the phone: the person they fear may have it
+            unlocked in their hand, or access to its cloud account.
+          </p>
+          <p>
+            An iPhone app cannot send a text by itself, so this one never suggests that anyone has been
+            told: it hands the message to Messages for the person to send. An app that keeps contacts or
+            locations on a server, syncs them through the cloud, or quietly fails at the critical moment can
+            put the person in danger at greater risk.
+          </p>
+
+          <h2 id="principles">Principles</h2>
+          <p>These principles come before convenience, and CI enforces several of them automatically.</p>
+          <ul>
+            <li><strong>Nothing collected</strong>: no sign-up, analytics or advertising, no server of its own and no third-party code. Looking for a nearby police station sends the person’s location to Apple, because Apple Maps does the search, and the app says so.</li>
+            <li><strong>The person stays in control</strong>: messages and calls leave only through the iPhone’s own Messages and Phone apps, after the person confirms, and never through anything the app runs.</li>
+            <li><strong>Every failure explained</strong>: the essential screens work offline and take very few taps, and any failure tells the person what went wrong and what to try next.</li>
+            <li><strong>Rehearsal without risk</strong>: every flow can be tried in full, with nobody real on the other end.</li>
+            <li><strong>Native and lean</strong>: Swift and Apple’s own frameworks, with no third-party packages.</li>
+          </ul>
+
+          <h2 id="built">What’s built</h2>
+          <ul>
+            <li><strong>A prepared alert</strong>: one tap prepares a message to the person’s trusted contacts with the time and their location, ready to check and send, and it says plainly when no location could be added. If texting is unavailable, the app offers a call instead.</li>
+            <li><strong>Trusted contacts</strong>: each picked individually from the iPhone’s contacts, so nothing else in the address book reaches the app, and stored on that phone only. Numbers are checked and repaired as they are saved, so an unusual format still connects.</li>
+            <li><strong>Calling 999</strong>: always confirmed before anything is dialled, and limited to the UK.</li>
+            <li><strong>A practice mode</strong>: turns every call and message into a rehearsal with nobody on the other end. The app makes it obvious when the mode is on and switches it off when the person leaves.</li>
+            <li><strong>Help across the UK</strong>: every route to 999, including routes for people who cannot speak or hear on a call, then support services for each UK nation, filterable by nation and topic and searchable offline.</li>
+            <li><strong>Rights and phone-safety guides</strong>: plain-English guides to the law across the UK, each point saying which UK nations it covers and each topic linked to its official sources, plus guides to the safety settings built into the iPhone.</li>
+            <li><strong>Nearest police station</strong>: found through Apple Maps on the phone, with a walking route and directions. This needs a connection; the alert and the help content do not.</li>
+            <li><strong>Refuge services</strong>: the organisations that can arrange a place in a refuge, for each UK nation. No addresses are shown.</li>
+            <li><strong>A cover in the app switcher</strong>: the screen is hidden whenever the app is not in use, so trusted contacts do not show in the switcher’s preview.</li>
+            <li><strong>Optional tips</strong>: the app is free with nothing locked away. Anyone who wants to can leave a tip through Apple’s in-app purchase towards the yearly developer fee.</li>
+          </ul>
+
+          <div class="shot-pair">
+            <figure class="figure figure--phone">
+              <a class="figure__frame" href="../assets/shots/safety-alert-phone.webp">
+                <span class="visually-hidden">View full size: </span>
+                <img src="../assets/shots/safety-alert-phone-390.webp" srcset="../assets/shots/safety-alert-phone-390.webp 390w, ../assets/shots/safety-alert-phone.webp 780w" sizes="(max-width: 720px) 240px, 210px" alt="Illustration of the alert screen in practice mode: a banner, buttons to call 999 or send an alert, and the trusted contacts" width="780" height="1688" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>The alert screen in practice mode. Illustration, made-up data.</figcaption>
+            </figure>
+            <figure class="figure figure--phone">
+              <a class="figure__frame" href="../assets/shots/safety-help-phone.webp">
+                <span class="visually-hidden">View full size: </span>
+                <img src="../assets/shots/safety-help-phone-390.webp" srcset="../assets/shots/safety-help-phone-390.webp 390w, ../assets/shots/safety-help-phone.webp 780w" sizes="(max-width: 720px) 240px, 210px" alt="Illustration of the support screen: the routes to 999 above filters for nation and topic, and a helpline with its opening status" width="780" height="1688" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Support, with the routes to 999 always on top. Illustration, made-up data.</figcaption>
+            </figure>
+            <figure class="figure figure--phone">
+              <a class="figure__frame" href="../assets/shots/safety-nearby-phone.webp">
+                <span class="visually-hidden">View full size: </span>
+                <img src="../assets/shots/safety-nearby-phone-390.webp" srcset="../assets/shots/safety-nearby-phone-390.webp 390w, ../assets/shots/safety-nearby-phone.webp 780w" sizes="(max-width: 720px) 240px, 210px" alt="Illustration of the nearby screen: a street map showing the closest police station and the walk there" width="780" height="1688" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>The closest police station and the walk there. Illustration, made-up data.</figcaption>
+            </figure>
+          </div>
+
+          <h2 id="decisions">Key technical decisions</h2>
+          <div class="decision">
+            <h3>One message, no server</h3>
+            <p>An iPhone app cannot send a text without the user, and continuous sharing would need a server, so the alert carries the person’s location at that moment in a message they send themselves. Location is therefore only needed while the app is in use, and for ongoing sharing the app points to features the iPhone already has.</p>
+          </div>
+          <div class="decision">
+            <h3>A core with no interface code</h3>
+            <p>The rules that matter most live in a separate module that CI keeps free of interface code, so they are tested quickly on their own and a watch app can reuse them.</p>
+          </div>
+          <div class="decision">
+            <h3>Contacts kept out of the cloud</h3>
+            <p>Each trusted contact is stored so that it never reaches cloud sync or a backup restored on another device, because someone with access to the phone’s cloud account could otherwise read it.</p>
+          </div>
+          <div class="decision">
+            <h3>Nothing can filter out 999</h3>
+            <p>Someone can narrow the help by place and by topic, but the routes to 999 sit outside that narrowing altogether, so no choice of filter can hide them.</p>
+          </div>
+          <div class="decision">
+            <h3>A tip that says what it leaves behind</h3>
+            <p>Apple emails a receipt for every purchase and lists it in the account’s history, which matters when someone else may be checking that account. The tip screen says so before anyone taps, sits in Settings and is never prompted, and no feature depends on it.</p>
+          </div>
+
+          <h2 id="quality">Quality &amp; security</h2>
+          <div class="impact-grid">
+            <div class="impact"><strong>0</strong><span>third-party packages; CI fails any change that adds one</span></div>
+            <div class="impact"><strong>1</strong><span>permission requested: location while the app is in use</span></div>
+            <div class="impact"><strong>44 pt</strong><span>minimum tap target, with layouts that rearrange for very large text</span></div>
+          </div>
+          <ul>
+            <li><strong>Guards in CI</strong>: automated checks stop the build if they find a third-party package, networking code, a forced unwrap in release code, a hard-coded emergency number, or interface code in the core.</li>
+            <li><strong>Links kept correct</strong>: every outbound link the app can open is on an allowlist, and CI regularly checks that each still leads to the right page, with the few sites that block automated checks verified by hand.</li>
+            <li><strong>Tested at two levels</strong>: unit tests for the logic, content, services and views, and UI tests that drive the app through its main flows with stand-ins for location and maps. Code that prepares an alert or starts a 999 call is written test-first.</li>
+            <li><strong>Accessibility built in</strong>: Dynamic Type across the app, with layouts that restack for large text, tap targets of at least 44 points, stronger outlines under Increase Contrast, and VoiceOver announcements when an alert starts and finishes.</li>
+            <li><strong>Checked content</strong>: the UK information is bundled as validated, versioned data, each entry is checked against the page of the organisation responsible for it, and each change in the law that affects it is scheduled for a recheck.</li>
+            <li><strong>A threat model for the phone in the wrong hands</strong>: the OWASP mobile application security standard is the target, with a full requirement-by-requirement check planned before beta.</li>
+          </ul>
+
+          <h2 id="next">What’s next</h2>
+          <ul>
+            <li><strong>Finish the visual redesign</strong>: a calmer look in which the strongest red is kept for calling 999.</li>
+            <li><strong>Testing on real iPhones</strong>: simulators cannot send a text, so Messages, the contact picker, location and maps all need checking by hand on a phone.</li>
+            <li><strong>Hardening and release</strong>: the full security check, a TestFlight beta, then the App Store.</li>
+            <li><strong>More languages and an Apple Watch app</strong>: both planned, with layouts that also work right to left.</li>
+          </ul>
+
+          <h2 id="skills">Skills demonstrated</h2>
+          <ul class="chips">
+            <li>Swift 6 &amp; strict concurrency</li>
+            <li>SwiftUI</li>
+            <li>Privacy engineering</li>
+            <li>Threat modelling</li>
+            <li>Accessibility (Dynamic Type, VoiceOver)</li>
+            <li>Modular Swift architecture</li>
+            <li>Test-driven development</li>
+            <li>CI guardrails</li>
+            <li>UX for high-stress moments</li>
+            <li>Content verification</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="case-next">
+      <div class="container">
+        <h2>More case studies</h2>
+        <div class="next-grid">
+          <a class="next-card" href="dealer-platform.html"><small>Web platform</small><b>Used-Car Dealer Platform</b></a>
+          <a class="next-card" href="field-enforcement.html"><small>Field enforcement</small><b>Field Enforcement App</b></a>
+          <a class="next-card" href="kpi.html"><small>Performance management</small><b>KPI &amp; Performance Management App</b></a>
+          <a class="next-card" href="capital.html"><small>Capital programme</small><b>Capital Programme Management App</b></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© <span id="year">2026</span> Michael G. Luca · <a href="../privacy.html">Privacy &amp; cookies</a></span>
+      <span class="footer__domain">michaelluca.co.uk</span>
+    </div>
+  </footer>
+
+  <script src="../script.js?v=20261216"></script>
+</body>
+</html>

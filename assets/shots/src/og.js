@@ -17,6 +17,7 @@ const cards = [
   { out: 'capital',           title: 'Capital Programme Management App',        tags: 'Case study · Dataverse · Canvas app',        img: 'capital-projects' },
   { out: 'housing',           title: 'Housing Maintenance Management App',      tags: 'Case study · Model-driven app',              img: 'housing-work-order' },
   { out: 'dealer-platform',   title: 'Used-Car Dealer Platform',                tags: 'Case study · Next.js · PostgreSQL',          img: 'dealer-listing' },
+  { out: 'ios-safety-app',    title: 'iOS Safety App',                          tags: 'Case study · Swift · SwiftUI',               img: 'safety-screens' },
 ];
 
 (async () => {
