@@ -10,18 +10,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="canonical" href="https://michaelluca.co.uk/projects/capital.html" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="article" />
   <meta property="og:url" content="https://michaelluca.co.uk/projects/capital.html" />
   <meta property="og:title" content="Capital Programme Management App | Case study" />
   <meta property="og:description" content="A Dataverse-backed single source of truth for a ~£24.5m schools capital programme." />
-  <meta property="og:image" content="https://michaelluca.co.uk/assets/photo.jpg" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://michaelluca.co.uk/assets/og/capital.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Capital Programme Management App case study: one source of truth for a schools capital programme" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="../assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../styles.css?v=20260929" />
-  <script src="../theme-init.js?v=20260929"></script>
+  <link rel="icon" href="../favicon-48.png" type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <link rel="stylesheet" href="../styles.css?v=20261216" />
+  <script src="../theme-init.js?v=20261216"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -77,8 +82,12 @@
 
     <!-- Illustration of the app (assets/shots). Swap for a real, redacted screenshot by replacing the file. -->
     <div class="container">
-      <figure class="shot case-hero__shot">
-        <img src="../assets/shots/capital-projects.png" alt="Illustration of the Capital Programme app: active projects with budget, spend, forecast and RAG" width="1600" height="1000" decoding="async" />
+      <figure class="figure case-hero__shot">
+        <a class="figure__frame" href="../assets/shots/capital-projects.webp">
+          <span class="visually-hidden">View full size: </span>
+          <img src="../assets/shots/capital-projects.webp" srcset="../assets/shots/capital-projects-800.webp 800w, ../assets/shots/capital-projects.webp 1600w" sizes="(max-width: 1192px) calc(100vw - 2.5rem), 1152px" alt="Illustration of the Capital Programme app: active projects with budget, spend, forecast and RAG" width="1600" height="1000" fetchpriority="high" decoding="async" />
+        </a>
+        <figcaption>Illustration with made-up data. The live app holds council data and cannot be shown. Select the image to see it full size.</figcaption>
       </figure>
     </div>
 
@@ -264,11 +273,11 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <span>© <span id="year"></span> Michael G. Luca · <a href="../privacy.html">Privacy &amp; cookies</a></span>
+      <span>© <span id="year">2026</span> Michael G. Luca · <a href="../privacy.html">Privacy &amp; cookies</a></span>
       <span class="footer__domain">michaelluca.co.uk</span>
     </div>
   </footer>
 
-  <script src="../script.js?v=20260929"></script>
+  <script src="../script.js?v=20261216"></script>
 </body>
 </html>

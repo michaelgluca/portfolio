@@ -1,6 +1,6 @@
 /* =========================================================
    Portfolio interactions
-   - theme toggle (a light-theme choice is remembered in localStorage; dark, the default, stores nothing)
+   - theme toggle (follows the device setting; a different choice is remembered in localStorage)
    - mobile menu
    - highlight the nav link for the section in view
    ========================================================= */
@@ -21,10 +21,20 @@
       if (themeMeta) themeMeta.content = light ? '#ffffff' : '#0e1116';
       if (schemeMeta) schemeMeta.content = light ? 'light dark' : 'dark light';
     };
+    const system = window.matchMedia('(prefers-color-scheme: light)');
+    const systemTheme = () => (system.matches ? 'light' : 'dark');
     themeBtn.addEventListener('click', () => {
-      root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-      try { if (root.dataset.theme === 'light') localStorage.setItem('theme', 'light'); else localStorage.removeItem('theme'); } catch (e) {}
+      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      root.dataset.theme = next;
+      // Only a choice that differs from the device setting needs remembering.
+      try { if (next === systemTheme()) localStorage.removeItem('theme'); else localStorage.setItem('theme', next); } catch (e) {}
       sync();
+    });
+    // Follow a change of device setting unless the visitor has chosen a theme.
+    system.addEventListener('change', () => {
+      let saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      if (saved !== 'light' && saved !== 'dark') { root.dataset.theme = systemTheme(); sync(); }
     });
     sync();
   }
@@ -49,6 +59,8 @@
       burger.setAttribute('aria-expanded', String(open));
       burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       setBehindInert(open);
+      // The links sit before the button in the page, so move focus into the panel.
+      if (open) { const first = links.querySelector('a'); if (first) first.focus(); }
     });
     links.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
     document.addEventListener('keydown', e => {
