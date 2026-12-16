@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="stylesheet" href="ios.css">
+<style>
+  body { width: 390px; height: 844px; }
+
+  /* Practice mode banner */
+  .practice { margin: 8px 16px 0; padding: 12px; display: flex; align-items: center; gap: 11px; border-radius: 14px; background: var(--amber-wash); box-shadow: inset 0 0 0 1px var(--amber-line); }
+  .practice__ic { width: 34px; height: 34px; border-radius: 50%; background: var(--amber); color: var(--amber-ink); display: grid; place-items: center; flex-shrink: 0; }
+  .practice__ic .ico { width: 19px; height: 19px; stroke-width: 2.2; }
+  .practice__text { flex: 1; min-width: 0; }
+  .practice__text b { display: block; font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: -.2px; color: var(--amber-ink); }
+  .practice__text span { display: block; font-size: 13px; line-height: 17px; letter-spacing: -.1px; color: var(--amber-ink-2); }
+  .practice__off { height: 44px; padding: 0 16px; border-radius: 22px; display: flex; align-items: center; background: #fff; box-shadow: 0 0 0 1px rgba(95, 74, 12, .22); font-size: 15px; font-weight: 600; letter-spacing: -.2px; color: var(--amber-ink); }
+
+  /* Paired action tiles, equal in size and weight */
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 16px 0; }
+  .act { height: 112px; padding: 12px; border-radius: 16px; display: flex; flex-direction: column; align-items: flex-start; }
+  .act--call { background: var(--red-wash); box-shadow: inset 0 0 0 1px rgba(215, 0, 21, .16); }
+  .act--send { background: var(--blue-wash); box-shadow: inset 0 0 0 1px rgba(0, 122, 255, .16); }
+  .act__head { display: flex; align-items: center; gap: 10px; }
+  .act__disc { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; color: #fff; }
+  .act--call .act__disc { background: var(--red); }
+  .act--send .act__disc { background: var(--blue); }
+  .act__disc .ico { width: 20px; height: 20px; }
+  .act__label { font-size: 18px; line-height: 23px; font-weight: 600; letter-spacing: -.4px; }
+  .act--call .act__label { color: var(--red-ink); }
+  .act--send .act__label { color: var(--blue-ink); }
+  .act__sub { margin-top: 7px; font-size: 13px; line-height: 17px; letter-spacing: -.1px; color: rgba(60, 60, 67, .85); }
+  .act__tag { margin-top: auto; height: 22px; padding: 0 8px; font-size: 11.5px; }
+
+  /* Recipients */
+  .people { --inset: 68px; }
+  .people .row { min-height: 62px; }
+  .mono { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; background: linear-gradient(180deg, #aab0be, #878c96); color: #fff; font-size: 17px; font-weight: 600; letter-spacing: 0; }
+
+  .people .row.add { min-height: 50px; }
+  .add__ic { width: 40px; display: grid; place-items: center; color: var(--blue); }
+  .add__ic .ico { width: 26px; height: 26px; stroke-width: 1.8; }
+  .add .row__title { color: var(--blue); }
+  .loc .badge { background: var(--blue); color: #fff; }
+  .note { display: flex; gap: 8px; padding: 14px 32px 0; font-size: 13px; line-height: 18px; letter-spacing: -.1px; color: var(--ink-2); }
+  .note .ico { width: 16px; height: 16px; margin-top: 1px; stroke-width: 2; }
+</style></head>
+<body>
+  <header class="status">
+    <span class="status__time">9:41</span>
+    <span class="status__icons">
+      <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7.5" width="3" height="4.5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="17" height="12" viewBox="0 0 17 12"><path d="M1.2 4.6a10.3 10.3 0 0 1 14.6 0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M4.1 7.5a6.2 6.2 0 0 1 8.8 0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="8.5" cy="10.6" r="1.5"/></svg>
+      <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2.4"/><path d="M25 4.4v4.2a2.3 2.3 0 0 0 0-4.2Z" opacity=".45"/></svg>
+    </span>
+  </header>
+
+  <h1 class="title">Alert</h1>
+
+  <section class="practice">
+    <span class="practice__ic"><svg class="ico" viewBox="0 0 24 24"><path d="M19.4 9.2A7.8 7.8 0 0 0 5.6 7"/><path d="M5 3.8v3.9h3.9"/><path d="M4.6 14.8A7.8 7.8 0 0 0 18.4 17"/><path d="M19 20.2v-3.9h-3.9"/></svg></span>
+    <span class="practice__text"><b>Practice mode</b><span>Nobody real is contacted.</span></span>
+    <span class="practice__off">Turn off</span>
+  </section>
+
+  <div class="actions">
+    <div class="act act--call">
+      <span class="act__head">
+        <span class="act__disc"><svg class="ico ico--fill" viewBox="0 0 24 24"><path d="M7.4 3.2c.7-.2 1.4.2 1.7.8l1.3 3.1c.3.6.1 1.3-.4 1.7L8.5 10c1 2.3 3.2 4.5 5.5 5.5l1.2-1.5c.4-.5 1.1-.7 1.7-.4l3.1 1.3c.6.3 1 1 .8 1.7l-.6 2.3c-.2.7-.8 1.2-1.6 1.2C10.3 20.1 3.9 13.7 3.9 5.4c0-.8.5-1.4 1.2-1.6Z"/></svg></span>
+        <span class="act__label">Call 999</span>
+      </span>
+      <span class="act__sub">Asks before dialling</span>
+      <span class="act__tag pill pill--amber">Practice</span>
+    </div>
+    <div class="act act--send">
+      <span class="act__head">
+        <span class="act__disc"><svg class="ico" viewBox="0 0 24 24" style="stroke-width:2.1"><path d="M20.5 3.5 3.8 10.4c-.5.2-.5 1 0 1.2l6.4 2.2 2.2 6.4c.2.5 1 .5 1.2 0Z"/><path d="m10.2 13.8 4.9-4.9"/></svg></span>
+        <span class="act__label">Send alert</span>
+      </span>
+      <span class="act__sub">You review, then send</span>
+      <span class="act__tag pill pill--amber">Practice</span>
+    </div>
+  </div>
+
+  <div class="head" style="margin-top: 24px"><span>Who gets your alert</span><a>Edit</a></div>
+  <ul class="card people">
+    <li class="row"><span class="mono">S</span><span class="row__text"><span class="row__title">Sam R.</span><span class="row__sub">Mobile · 07700 900142</span></span></li>
+    <li class="row"><span class="mono">P</span><span class="row__text"><span class="row__title">Priya K.</span><span class="row__sub">Mobile · 07700 900587</span></span></li>
+    <li class="row add"><span class="add__ic"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M12 8v8M8 12h8"/></svg></span><span class="row__title">Add a contact</span></li>
+  </ul>
+  <p class="foot">In practice mode, test numbers stand in for them.</p>
+
+  <div class="card loc" style="margin-top: 18px">
+    <div class="row">
+      <span class="badge"><svg class="ico ico--fill" viewBox="0 0 24 24"><path d="M19.6 4.4 4.9 10.6c-.5.2-.5.9 0 1.1l6 2.1 2.2 6.1c.2.5.9.5 1.1 0Z"/></svg></span>
+      <span class="row__text"><span class="row__title">Your location is included</span><span class="row__sub">One map link, added as you prepare the alert</span></span>
+    </div>
+  </div>
+
+  <p class="note"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2"/><path d="M12 7.6v.1"/></svg><span>The app never calls or texts anyone on its own.<br>Unsafe right now? Ring 999.</span></p>
+
+  <nav class="tabbar">
+    <a class="on"><svg class="ico" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0v3.3c0 1.1.5 2.2 1.3 2.9l.7.6H4l.7-.6c.8-.7 1.3-1.8 1.3-2.9Z" fill="currentColor"/><path d="M10 19.6a2.1 2.1 0 0 0 4 0"/></svg>Alert</a>
+    <a><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="3.7"/><path d="m5.9 5.9 3.5 3.5M14.6 14.6l3.5 3.5M18.1 5.9l-3.5 3.5M9.4 14.6l-3.5 3.5"/></svg>Support</a>
+    <a><svg class="ico" viewBox="0 0 24 24"><path d="M3.5 6.3 9 4.2l6 2.1 5.5-2.1v13.5L15 19.8l-6-2.1-5.5 2.1Z"/><path d="M9 4.2v13.5M15 6.3v13.5"/></svg>Nearby</a>
+    <a><svg class="ico" viewBox="0 0 24 24"><path d="M12 6.6C10.4 5.3 8.1 4.7 4.2 4.7v13c3.9 0 6.2.6 7.8 1.9 1.6-1.3 3.9-1.9 7.8-1.9v-13c-3.9 0-6.2.6-7.8 1.9Z"/><path d="M12 6.6v13"/></svg>Guides</a>
+    <a><svg class="ico" viewBox="0 0 24 24"><path d="M10.2 5.1L10.6 2.5L13.4 2.5L13.8 5.1L15.6 5.9L17.7 4.3L19.7 6.3L18.1 8.5L18.9 10.2L21.5 10.6L21.5 13.4L18.9 13.8L18.1 15.5L19.7 17.7L17.7 19.7L15.6 18.1L13.8 18.9L13.4 21.5L10.6 21.5L10.2 18.9L8.5 18.1L6.3 19.7L4.3 17.7L5.9 15.5L5.1 13.8L2.5 13.4L2.5 10.6L5.1 10.2L5.9 8.4L4.3 6.3L6.3 4.3L8.4 5.9Z" style="stroke-width:1.6"/><circle cx="12" cy="12" r="3"/></svg>Settings</a>
+  </nav>
+  <div class="home"></div>
+</body></html>
