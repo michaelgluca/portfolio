@@ -6,22 +6,27 @@
   <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" content="#0e1116" />
   <title>Field Enforcement App | Michael G. Luca</title>
-  <meta name="description" content="Case study: the field-enforcement Power App used by frontline enforcement officers on mobile and tablet, digitising day-to-day case management and doubling team productivity in its first year." />
+  <meta name="description" content="Case study: the field-enforcement Power App used by frontline enforcement officers on mobile and tablet, digitising day-to-day case management and nearly doubling annual patrols in its first year." />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="canonical" href="https://michaelluca.co.uk/projects/field-enforcement.html" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="article" />
   <meta property="og:url" content="https://michaelluca.co.uk/projects/field-enforcement.html" />
   <meta property="og:title" content="Field Enforcement App | Case study" />
   <meta property="og:description" content="Mobile-first case management for frontline enforcement officers; annual patrols rose from ~97k to ~180k in the first year live." />
-  <meta property="og:image" content="https://michaelluca.co.uk/assets/photo.jpg" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://michaelluca.co.uk/assets/og/field-enforcement.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Field Enforcement App case study: mobile-first case management for a frontline enforcement team" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="../assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../styles.css?v=20260929" />
-  <script src="../theme-init.js?v=20260929"></script>
+  <link rel="icon" href="../favicon-48.png" type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <link rel="stylesheet" href="../styles.css?v=20261216" />
+  <script src="../theme-init.js?v=20261216"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -60,8 +65,8 @@
         <p class="case-hero__lead">
           The field-enforcement Power App used day-to-day by frontline enforcement officers on mobile and
           tablet, digitising case management, patrols and reporting that previously lived on paper and in
-          spreadsheets. In its first year live, annual patrols rose from ~97,000 to ~180,000, a 100%
-          improvement in team productivity. It is also the platform the
+          spreadsheets. In its first year live, annual patrols rose from ~97,000 to ~180,000, an 86%
+          increase. It is also the platform the
           <a href="fpn.html">FPN Digital Transformation</a> project extends.
         </p>
 
@@ -76,8 +81,12 @@
 
     <!-- Illustration of the app (assets/shots). Swap for a real, redacted screenshot by replacing the file. -->
     <div class="container">
-      <figure class="shot case-hero__shot">
-        <img src="../assets/shots/field-tablet.png" alt="Illustration of the Field Enforcement App on a tablet: case list, patrol map and case detail" width="1600" height="1000" decoding="async" />
+      <figure class="figure case-hero__shot">
+        <a class="figure__frame" href="../assets/shots/field-tablet.webp">
+          <span class="visually-hidden">View full size: </span>
+          <img src="../assets/shots/field-tablet.webp" srcset="../assets/shots/field-tablet-800.webp 800w, ../assets/shots/field-tablet.webp 1600w" sizes="(max-width: 1192px) calc(100vw - 2.5rem), 1152px" alt="Illustration of the Field Enforcement App on a tablet: case list, patrol map and case detail" width="1600" height="1000" fetchpriority="high" decoding="async" />
+        </a>
+        <figcaption>Illustration with made-up data. The live app holds council data and cannot be shown. Select the image to see it full size.</figcaption>
       </figure>
     </div>
 
@@ -114,24 +123,30 @@
           </ul>
 
           <div class="shot-pair">
-            <figure class="shot">
-              <img src="../assets/shots/field-case-phone.png" alt="Illustration of a case record on a phone: details, evidence photos and activity" width="780" height="1688" loading="lazy" decoding="async" />
-              <figcaption>Evidence captured at the point of action.</figcaption>
+            <figure class="figure figure--phone">
+              <a class="figure__frame" href="../assets/shots/field-case-phone.webp">
+                <span class="visually-hidden">View full size: </span>
+                <img src="../assets/shots/field-case-phone-390.webp" srcset="../assets/shots/field-case-phone-390.webp 390w, ../assets/shots/field-case-phone.webp 780w" sizes="(max-width: 720px) 240px, 210px" alt="Illustration of a case record on a phone: details, evidence photos and activity" width="780" height="1688" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Evidence captured at the point of action. Illustration, made-up data.</figcaption>
             </figure>
-            <figure class="shot">
-              <img src="../assets/shots/oversight-dashboard.png" alt="Illustration of the Power BI oversight dashboard: patrols, open and overdue cases, outcomes and officer activity" width="1440" height="900" loading="lazy" decoding="async" />
-              <figcaption>Live workload and performance for management.</figcaption>
+            <figure class="figure figure--wide">
+              <a class="figure__frame" href="../assets/shots/oversight-dashboard.webp">
+                <span class="visually-hidden">View full size: </span>
+                <img src="../assets/shots/oversight-dashboard-720.webp" srcset="../assets/shots/oversight-dashboard-720.webp 720w, ../assets/shots/oversight-dashboard.webp 1440w" sizes="(max-width: 720px) calc(100vw - 2.5rem), 470px" alt="Illustration of the Power BI oversight dashboard: patrols, open and overdue cases, outcomes and officer activity" width="1440" height="900" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Live workload and performance for management. Illustration, made-up data.</figcaption>
             </figure>
           </div>
 
           <h2 id="impact">Impact</h2>
           <div class="impact-grid">
             <div class="impact"><strong>~97k → ~180k</strong><span>annual patrols in the first year live</span></div>
-            <div class="impact"><strong>+100%</strong><span>team productivity</span></div>
+            <div class="impact"><strong>+86%</strong><span>more patrols a year</span></div>
             <div class="impact"><strong>1 year+</strong><span>in daily use by officers</span></div>
           </div>
           <ul>
-            <li>Officers’ time shifted from paperwork to patrols: annual patrols roughly doubled after go-live.</li>
+            <li>Officers’ time shifted from paperwork to patrols: annual patrols nearly doubled after go-live.</li>
             <li>A complete, timely record of enforcement activity instead of retrospective write-ups.</li>
             <li>Live management visibility of workload and performance through Power BI.</li>
           </ul>
@@ -162,11 +177,11 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <span>© <span id="year"></span> Michael G. Luca · <a href="../privacy.html">Privacy &amp; cookies</a></span>
+      <span>© <span id="year">2026</span> Michael G. Luca · <a href="../privacy.html">Privacy &amp; cookies</a></span>
       <span class="footer__domain">michaelluca.co.uk</span>
     </div>
   </footer>
 
-  <script src="../script.js?v=20260929"></script>
+  <script src="../script.js?v=20261216"></script>
 </body>
 </html>

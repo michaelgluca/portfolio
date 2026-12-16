@@ -10,18 +10,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="canonical" href="https://michaelluca.co.uk/projects/fpn.html" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="article" />
   <meta property="og:url" content="https://michaelluca.co.uk/projects/fpn.html" />
   <meta property="og:title" content="FPN Digital Transformation | Case study" />
   <meta property="og:description" content="Field-to-register automation for Fixed Penalty Notices on the Power Platform: ~200 re-keyed records removed every month." />
-  <meta property="og:image" content="https://michaelluca.co.uk/assets/photo.jpg" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://michaelluca.co.uk/assets/og/fpn.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="FPN Digital Transformation case study: field-to-register automation for frontline enforcement" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="../assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../styles.css?v=20260929" />
-  <script src="../theme-init.js?v=20260929"></script>
+  <link rel="icon" href="../favicon-48.png" type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <link rel="stylesheet" href="../styles.css?v=20261216" />
+  <script src="../theme-init.js?v=20261216"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -75,8 +80,12 @@
 
     <!-- Illustration of the app (assets/shots). Swap for a real, redacted screenshot by replacing the file. -->
     <div class="container">
-      <figure class="shot case-hero__shot">
-        <img src="../assets/shots/fpn-issue.png" alt="Illustration of the FPN issue screen: offence, fine calculated from the offence code, offender details" width="1600" height="1000" decoding="async" />
+      <figure class="figure case-hero__shot">
+        <a class="figure__frame" href="../assets/shots/fpn-issue.webp">
+          <span class="visually-hidden">View full size: </span>
+          <img src="../assets/shots/fpn-issue.webp" srcset="../assets/shots/fpn-issue-800.webp 800w, ../assets/shots/fpn-issue.webp 1600w" sizes="(max-width: 1192px) calc(100vw - 2.5rem), 1152px" alt="Illustration of the FPN issue screen: offence, fine calculated from the offence code, offender details" width="1600" height="1000" fetchpriority="high" decoding="async" />
+        </a>
+        <figcaption>Illustration with made-up data. The live app holds council data and cannot be shown. Select the image to see it full size.</figcaption>
       </figure>
     </div>
 
@@ -87,7 +96,6 @@
           <a href="#overview">Overview</a>
           <a href="#problem">The problem</a>
           <a href="#built">What I built</a>
-          <a href="#features">Key features</a>
           <a href="#decisions">Architecture &amp; decisions</a>
           <a href="#impact">Impact</a>
           <a href="#roadmap">What’s next</a>
@@ -130,18 +138,6 @@
             <li><strong>Resilience.</strong> An email copy of every submitted record is kept as a safeguard, so data can be recovered if an automated write ever fails.</li>
           </ul>
 
-          <h2 id="features">Key features</h2>
-          <ul>
-            <li>Field issuance on mobile and tablet, embedded in the existing case lifecycle</li>
-            <li>Single source of truth: form and spreadsheet consolidated into one register</li>
-            <li>Auto-generated notification plus automated email to the central inbox</li>
-            <li>Automated write to the central register, no re-keying</li>
-            <li>Offence-code-driven fine calculation (full / reduced rate) tied to legislation</li>
-            <li>Validation and pre-population to reduce errors and clicks</li>
-            <li>Power BI performance dashboard for management oversight</li>
-            <li>Email backup of every record for resilience and recovery</li>
-          </ul>
-
           <h2 id="decisions">Architecture &amp; design decisions</h2>
           <div class="decision">
             <h3>Built on a proven platform rather than a new system</h3>
@@ -168,7 +164,7 @@
           <h2 id="impact">Impact</h2>
           <div class="impact-grid">
             <div class="impact"><strong>~200</strong><span>FPNs per month no longer re-keyed by hand</span></div>
-            <div class="impact"><strong>2×</strong><span>team productivity on the <a href="field-enforcement.html">platform this work extends</a></span></div>
+            <div class="impact"><strong>+86%</strong><span>patrols a year on the <a href="field-enforcement.html">platform this work extends</a></span></div>
             <div class="impact"><strong>Live</strong><span>management visibility via Power BI</span></div>
           </div>
           <ul>
@@ -178,9 +174,9 @@
             <li>Gave management live performance visibility through Power BI dashboards.</li>
           </ul>
           <p>
-            For context: the field-enforcement platform this work extends had already roughly doubled team
-            productivity after digitising officers’ day-to-day case management (annual patrols rose from
-            ~97,000 to ~180,000). This project brought the same low-code, field-first approach to FPNs.
+            For context: the field-enforcement platform this work extends had already nearly doubled annual
+            patrols, from ~97,000 to ~180,000, after digitising officers’ day-to-day case management. This
+            project brought the same low-code, field-first approach to FPNs.
           </p>
 
           <h2 id="roadmap">What’s next</h2>
@@ -219,11 +215,11 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <span>© <span id="year"></span> Michael G. Luca · <a href="../privacy.html">Privacy &amp; cookies</a></span>
+      <span>© <span id="year">2026</span> Michael G. Luca · <a href="../privacy.html">Privacy &amp; cookies</a></span>
       <span class="footer__domain">michaelluca.co.uk</span>
     </div>
   </footer>
 
-  <script src="../script.js?v=20260929"></script>
+  <script src="../script.js?v=20261216"></script>
 </body>
 </html>

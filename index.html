@@ -14,15 +14,42 @@
   <meta property="og:url" content="https://michaelluca.co.uk/" />
   <meta property="og:title" content="Michael G. Luca | Power Platform Developer" />
   <meta property="og:description" content="Microsoft Power Platform Developer in the UK public sector. Production Power Apps, Power Automate, Power BI and Dataverse systems for London councils. Also builds for the web and iOS." />
-  <meta property="og:image" content="https://michaelluca.co.uk/assets/photo.jpg" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://michaelluca.co.uk/assets/og/home.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Michael G. Luca, Power Platform Developer: the apps behind 180,000 patrols a year" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css?v=20260929" />
+  <link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css?v=20261216" />
 
-  <script src="theme-init.js?v=20260929"></script>
+  <script src="theme-init.js?v=20261216"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Michael G. Luca",
+      "jobTitle": "Power Platform Developer",
+      "description": "Microsoft Power Platform Developer in the UK public sector, building Power Apps, Power Automate, Power BI and Dataverse systems for London councils.",
+      "url": "https://michaelluca.co.uk/",
+      "image": "https://michaelluca.co.uk/assets/photo.jpg",
+      "address": { "@type": "PostalAddress", "addressLocality": "London", "addressCountry": "GB" },
+      "alumniOf": [
+        { "@type": "CollegeOrUniversity", "name": "University of Westminster" },
+        { "@type": "CollegeOrUniversity", "name": "London Metropolitan University" }
+      ],
+      "knowsAbout": ["Microsoft Power Platform", "Power Apps", "Power Automate", "Power BI", "Microsoft Dataverse"],
+      "sameAs": ["https://www.linkedin.com/in/m-g-luca/", "https://github.com/michaelgluca/"]
+    }
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -73,25 +100,28 @@
         </div>
 
         <!-- Illustrations of the apps (assets/shots). Swap for real, redacted screenshots by replacing the files. -->
-        <div class="hero__visual" aria-hidden="true">
-          <figure class="shot hero__dash">
-            <img src="assets/shots/oversight-dashboard.png" alt="" width="1440" height="900" decoding="async" />
-          </figure>
-          <figure class="phone">
-            <div class="shot phone__screen">
-              <img src="assets/shots/field-cases-phone.png" alt="" width="780" height="1688" fetchpriority="high" decoding="async" />
-            </div>
-          </figure>
+        <div class="hero__media">
+          <div class="hero__visual" aria-hidden="true">
+            <figure class="shot hero__dash">
+              <img src="assets/shots/oversight-dashboard-720.webp" srcset="assets/shots/oversight-dashboard-720.webp 720w, assets/shots/oversight-dashboard.webp 1440w" sizes="440px" alt="" width="1440" height="900" loading="lazy" decoding="async" />
+            </figure>
+            <figure class="phone">
+              <div class="shot phone__screen">
+                <img src="assets/shots/field-cases-phone-390.webp" srcset="assets/shots/field-cases-phone-390.webp 390w, assets/shots/field-cases-phone.webp 780w" sizes="(max-width: 720px) calc(100vw - 2.5rem), 226px" alt="" width="780" height="1688" fetchpriority="high" decoding="async" />
+              </div>
+            </figure>
+          </div>
+          <p class="shots-note hero__note">Illustrations with made-up data</p>
         </div>
       </div>
     </section>
 
     <section class="container">
       <ul class="highlights" aria-label="Highlights">
-        <li><strong>2×</strong><span>frontline service performance</span></li>
-        <li><strong>50%</strong><span>less admin time</span></li>
+        <li><strong>+86%</strong><span>patrols a year, first year live</span></li>
+        <li><strong>~200</strong><span>records a month no longer re-keyed</span></li>
         <li><strong>5</strong><span>production systems shipped</span></li>
-        <li><strong>5</strong><span>Microsoft and Scrum.org certifications</span></li>
+        <li><strong>5</strong><span>Microsoft and Scrum.org credentials</span></li>
       </ul>
     </section>
 
@@ -102,14 +132,15 @@
           <h2>Case studies</h2>
           <p class="section__sub">Five systems, all live with London borough councils.</p>
         </div>
+        <p class="shots-note">The app screens on this site are illustrations drawn with made-up data. The live apps hold council data and cannot be shown.</p>
 
         <div class="cases">
 
           <!-- Field Enforcement App (featured) -->
           <article class="case-card case-card--featured">
             <div class="shot case-card__media" aria-hidden="true">
-              <img src="assets/shots/field-tablet.png" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
-              <div class="case-card__stat"><strong>+100%</strong><span>team productivity, first year live</span></div>
+              <img src="assets/shots/field-tablet-800.webp" srcset="assets/shots/field-tablet-800.webp 800w, assets/shots/field-tablet.webp 1600w" sizes="(max-width: 960px) calc(100vw - 2.5rem), 640px" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
+              <div class="case-card__stat"><strong>+86%</strong><span>patrols a year, first year live</span></div>
             </div>
             <div class="case-card__body">
               <span class="case-card__tags">Live · Canvas app · Power Automate · Power BI</span>
@@ -118,73 +149,73 @@
                 Officers record cases, evidence and outcomes in the field instead of writing up afterwards.
                 Annual patrols rose from ~97,000 to ~180,000. It is the platform later council projects build on.
               </p>
-              <a class="arrow-link" href="projects/field-enforcement.html">Read the case study
+              <span class="arrow-link" aria-hidden="true">Read the case study
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-              </a>
+              </span>
             </div>
           </article>
 
           <!-- FPN -->
           <article class="case-card">
             <div class="shot case-card__media" aria-hidden="true">
-              <img src="assets/shots/fpn-issue.png" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
+              <img src="assets/shots/fpn-issue-800.webp" srcset="assets/shots/fpn-issue-800.webp 800w, assets/shots/fpn-issue.webp 1600w" sizes="(max-width: 720px) calc(100vw - 2.5rem), (max-width: 1192px) calc(50vw - 2.2rem), 562px" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
               <div class="case-card__stat"><strong>~200</strong><span>records a month no longer re-keyed</span></div>
             </div>
             <div class="case-card__body">
               <span class="case-card__tags">Live · Power Apps · Dataverse</span>
               <h3><a href="projects/fpn.html">FPN Digital Transformation</a></h3>
               <p>Fixed penalty notices issued from the field, with offence-code driven fines and Power BI oversight.</p>
-              <a class="arrow-link" href="projects/fpn.html">Read the case study
+              <span class="arrow-link" aria-hidden="true">Read the case study
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-              </a>
+              </span>
             </div>
           </article>
 
           <!-- KPI -->
           <article class="case-card">
             <div class="shot case-card__media" aria-hidden="true">
-              <img src="assets/shots/kpi-return.png" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
-              <div class="case-card__stat"><strong>37 → 450+</strong><span>indicators, ~100 contributors, no premium licences</span></div>
+              <img src="assets/shots/kpi-return-800.webp" srcset="assets/shots/kpi-return-800.webp 800w, assets/shots/kpi-return.webp 1600w" sizes="(max-width: 720px) calc(100vw - 2.5rem), (max-width: 1192px) calc(50vw - 2.2rem), 562px" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
+              <div class="case-card__stat"><strong>450+</strong><span>indicators by design, starting from 37; ~100 contributors</span></div>
             </div>
             <div class="case-card__body">
               <span class="case-card__tags">Live · Canvas app · Dataverse · Teams</span>
-              <h3><a href="projects/kpi.html">KPI &amp; Performance Management</a></h3>
+              <h3><a href="projects/kpi.html">KPI &amp; Performance Management App</a></h3>
               <p>Organisation-wide performance reporting, designed to scale from 37 indicators to 500.</p>
-              <a class="arrow-link" href="projects/kpi.html">Read the case study
+              <span class="arrow-link" aria-hidden="true">Read the case study
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-              </a>
+              </span>
             </div>
           </article>
 
           <!-- Capital -->
           <article class="case-card">
             <div class="shot case-card__media" aria-hidden="true">
-              <img src="assets/shots/capital-projects.png" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
+              <img src="assets/shots/capital-projects-800.webp" srcset="assets/shots/capital-projects-800.webp 800w, assets/shots/capital-projects.webp 1600w" sizes="(max-width: 720px) calc(100vw - 2.5rem), (max-width: 1192px) calc(50vw - 2.2rem), 562px" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
               <div class="case-card__stat"><strong>£24.5m</strong><span>five-year programme, ~97 concurrent projects</span></div>
             </div>
             <div class="case-card__body">
               <span class="case-card__tags">Live · Dataverse · Canvas app</span>
-              <h3><a href="projects/capital.html">Capital Programme Management</a></h3>
+              <h3><a href="projects/capital.html">Capital Programme Management App</a></h3>
               <p>A 13-table Dataverse model giving a schools capital programme one source of truth.</p>
-              <a class="arrow-link" href="projects/capital.html">Read the case study
+              <span class="arrow-link" aria-hidden="true">Read the case study
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-              </a>
+              </span>
             </div>
           </article>
 
           <!-- Housing -->
           <article class="case-card">
             <div class="shot case-card__media" aria-hidden="true">
-              <img src="assets/shots/housing-work-order.png" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
+              <img src="assets/shots/housing-work-order-800.webp" srcset="assets/shots/housing-work-order-800.webp 800w, assets/shots/housing-work-order.webp 1600w" sizes="(max-width: 720px) calc(100vw - 2.5rem), (max-width: 1192px) calc(50vw - 2.2rem), 562px" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
               <div class="case-card__stat"><strong>One record</strong><span>report → survey → work order → completion</span></div>
             </div>
             <div class="case-card__body">
               <span class="case-card__tags">Live · Model-driven app · Security roles</span>
-              <h3><a href="projects/housing.html">Housing Maintenance Management</a></h3>
+              <h3><a href="projects/housing.html">Housing Maintenance Management App</a></h3>
               <p>Teams, surveyors and contractors on one record, each seeing only their own work.</p>
-              <a class="arrow-link" href="projects/housing.html">Read the case study
+              <span class="arrow-link" aria-hidden="true">Read the case study
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-              </a>
+              </span>
             </div>
           </article>
 
@@ -205,16 +236,16 @@
           <!-- Web platform -->
           <article class="case-card case-card--featured">
             <div class="shot case-card__media" aria-hidden="true">
-              <img src="assets/shots/dealer-listing.png" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
+              <img src="assets/shots/dealer-listing-800.webp" srcset="assets/shots/dealer-listing-800.webp 800w, assets/shots/dealer-listing.webp 1600w" sizes="(max-width: 960px) calc(100vw - 2.5rem), 640px" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
               <div class="case-card__stat"><strong>Seconds</strong><span>stock change to updated car page, in tests</span></div>
             </div>
             <div class="case-card__body">
               <span class="case-card__tags">In build · Next.js · TypeScript · PostgreSQL</span>
               <h3><a href="projects/dealer-platform.html">Used-Car Dealer Platform</a></h3>
               <p>A ground-up rebuild of a small independent dealer’s website, built to take stock straight from the dealer’s listings marketplace onto fast, search-friendly pages.</p>
-              <a class="arrow-link" href="projects/dealer-platform.html">Read the case study
+              <span class="arrow-link" aria-hidden="true">Read the case study
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-              </a>
+              </span>
             </div>
           </article>
 
@@ -245,7 +276,8 @@
             takes for a solution to work in the public sector.
           </p>
           <p>
-            Beyond the platform I build for <a href="#beyond">the web</a> and iOS (TypeScript with Next.js,
+            Beyond the platform I build for <a href="#beyond">the web</a> and
+            <a href="https://github.com/michaelgluca/Kitty" target="_blank" rel="noopener">iOS</a> (TypeScript with Next.js,
             Swift with SwiftUI). On the platform itself I care about the engineering side of low-code:
             proper ALM, CI/CD through Azure DevOps, and solutions the next person can maintain.
           </p>
@@ -264,7 +296,7 @@
       <div class="container">
         <div class="section__head section__head--stack">
           <h2>Hands-on with the full platform.</h2>
-          <p class="section__sub">Everything below is in production and supported day to day: built, shipped, and still running.</p>
+          <p class="section__sub">The parts of the platform I work with, and what I use each one for.</p>
         </div>
 
         <div class="stack">
@@ -340,22 +372,22 @@
           </div>
 
           <div class="exp-col">
-            <p class="meta-label exp-col__label">Certifications</p>
+            <p class="meta-label exp-col__label">Certifications and credentials</p>
             <ul>
               <li class="cert">
                 <span class="cert__badge">PL-900</span>
                 <div><b>Microsoft Certified: Power Platform Fundamentals</b><small>Microsoft, Aug 2025</small></div>
               </li>
               <li class="cert">
-                <span class="cert__badge">Applied</span>
+                <span class="cert__badge">Applied Skills</span>
                 <div><b>Create and manage canvas apps with Power Apps</b><small>Microsoft, Aug 2025</small></div>
               </li>
               <li class="cert">
-                <span class="cert__badge">Applied</span>
+                <span class="cert__badge">Applied Skills</span>
                 <div><b>Create and manage automated processes with Power Automate</b><small>Microsoft, Aug 2025</small></div>
               </li>
               <li class="cert">
-                <span class="cert__badge">Applied</span>
+                <span class="cert__badge">Applied Skills</span>
                 <div><b>Create and manage model-driven apps with Power Apps and Dataverse</b><small>Microsoft, Sep 2025</small></div>
               </li>
               <li class="cert">
@@ -393,6 +425,7 @@
               <svg class="btn__ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
             </a>
           </div>
+          <p class="contact__email">Or write to <a href="mailto:mrmgluca@outlook.com">mrmgluca@outlook.com</a></p>
         </div>
       </div>
     </section>
@@ -402,11 +435,11 @@
   <!-- ===================== FOOTER ===================== -->
   <footer class="footer">
     <div class="container footer__inner">
-      <span>© <span id="year"></span> Michael G. Luca · <a href="privacy.html">Privacy &amp; cookies</a></span>
+      <span>© <span id="year">2026</span> Michael G. Luca · <a href="privacy.html">Privacy &amp; cookies</a></span>
       <span class="footer__domain">michaelluca.co.uk</span>
     </div>
   </footer>
 
-  <script src="script.js?v=20260929"></script>
+  <script src="script.js?v=20261216"></script>
 </body>
 </html>
