@@ -1,5 +1,6 @@
-// Renders each mock screen in this folder to a PNG one level up (assets/shots).
-// These are illustrations of the apps, not screenshots: edit the HTML, re-render.
+// Renders each mock screen in this folder to a PNG master in ./png.
+// These are illustrations of the apps, not screenshots: edit the HTML, re-render,
+// then run optimise.js to produce the WebP files the site serves.
 // One-off setup:  npm install playwright-core   (drives Google Chrome on the Mac, Edge on Windows)
 // Run:            node render.js                         (every screen)
 //                 node render.js kpi.html fpn-issue.png  (only these, named by source or output)
@@ -11,7 +12,7 @@ const path = require('path');
 const fs = require('fs');
 
 const SRC = __dirname;
-const OUT = path.join(__dirname, '..');
+const OUT = path.join(__dirname, 'png');
 
 const screens = [
   { file: 'dashboard.html',           out: 'oversight-dashboard.png', w: 1440, h: 900,  dpr: 1 },
