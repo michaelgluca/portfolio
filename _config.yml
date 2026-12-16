@@ -1,0 +1,5 @@
+# Files kept in the repository but left out of the published site
+exclude:
+  - README.md
+  - serve.ps1
+  - assets/shots/src
